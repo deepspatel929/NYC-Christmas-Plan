@@ -57,10 +57,22 @@
     .tab { white-space:nowrap; border-radius:12px; color:var(--muted); }
     .tab.active { background:var(--deep); border-color:var(--deep); color:white; }
     .agenda { display:grid; gap:10px; }
-    .agenda-item { display:grid; grid-template-columns:96px 1fr auto; gap:12px; padding:12px 14px; border:1px solid var(--line); border-radius:12px; background:white; }
+    .agenda-item { display:grid; grid-template-columns:20px 110px 1fr auto; align-items:start; gap:12px; padding:12px 14px; border:1px solid var(--line); border-radius:12px; background:white; }
+    .agenda-item.done h3 { color:var(--muted); text-decoration:line-through; }
     .agenda-time { font:700 12px/1.6 Arial,sans-serif; color:var(--red); }
     .agenda-item h3 { font-size:16px; margin:0 0 2px; font-weight:600; }
     .agenda-item p { margin:0; color:var(--muted); font:13px/1.55 Arial,sans-serif; white-space:pre-line; }
+    .item-links { display:flex; flex-wrap:wrap; gap:4px 14px; margin-top:6px; font:12px Arial,sans-serif; }
+    .cat { display:inline-block; font:700 10px/1.6 Arial,sans-serif; letter-spacing:.06em; text-transform:uppercase; padding:1px 8px; border-radius:99px; margin-bottom:4px; background:#eeeeea; color:var(--muted); }
+    .cat-travel { background:#e8eef3; color:#4b6478; }
+    .cat-must-see { background:#f6e7e4; color:var(--red); }
+    .cat-meal { background:#f5eedf; color:#8a6a32; }
+    .cat-recommended { background:#e6efe9; color:var(--green); }
+    .section-head { font:700 11px/1.4 Arial,sans-serif; letter-spacing:.16em; color:var(--green); text-transform:uppercase; margin:16px 0 2px; }
+    .section-head:first-child { margin-top:0; }
+    .day-head { display:flex; justify-content:space-between; align-items:flex-end; gap:12px; flex-wrap:wrap; margin:4px 0 14px; }
+    .day-head h3 { font-size:22px; font-weight:500; margin:4px 0 0; }
+    .day-filter { display:flex; gap:6px; flex-wrap:wrap; align-items:center; font:12px Arial,sans-serif; }
     .day-actions { display:flex; gap:6px; flex-wrap:wrap; margin-top:12px; }
 
     .logistic { display:grid; grid-template-columns:1fr auto; gap:10px; }
@@ -95,7 +107,7 @@
     dialog::backdrop { background:#102b2a66; }
     .editor { padding:22px; display:grid; gap:12px; }
     .editor label { display:grid; gap:4px; font:600 12px Arial,sans-serif; color:var(--muted); }
-    .editor input, .editor textarea { border:1px solid var(--line); border-radius:9px; padding:9px 11px; font:14px Arial,sans-serif; color:var(--ink); background:white; }
+    .editor input, .editor textarea, .editor select { border:1px solid var(--line); border-radius:9px; padding:9px 11px; font:14px Arial,sans-serif; color:var(--ink); background:white; }
     .editor .error { color:var(--red); font:13px Arial,sans-serif; margin:0; }
     .dlg-actions { display:flex; gap:8px; align-items:center; }
     .dlg-actions .spacer { flex:1; }
@@ -105,8 +117,9 @@
     @media (max-width:560px) {
       .stop { grid-template-columns:1fr auto; gap:4px 10px; }
       .stop .date { grid-column:1 / -1; }
-      .agenda-item { grid-template-columns:1fr auto; }
-      .agenda-time { grid-column:1 / -1; }
+      .agenda-item { grid-template-columns:20px 1fr auto; }
+      .agenda-time { grid-column:2 / -1; grid-row:1; }
+      .agenda-item > input { grid-row:1 / span 2; }
       .panel { padding:18px; }
     }
     @media print {
@@ -155,6 +168,7 @@
       <div class="panel-head"><h2>Day plans</h2><button class="small edit-only" data-act="add" data-kind="days">+ Add day</button></div>
       <div class="tabs" id="day-tabs" role="tablist"></div>
       <div id="day-panels"></div>
+      <div class="actions"><button id="reset-stops">Reset all checkpoints</button></div>
     </section>
 
     <section class="panel" id="logistics">
@@ -191,8 +205,8 @@
 
   <script type="application/json" id="trip-data">
 {
-  "version": 1,
-  "savedAt": 0,
+  "version": 2,
+  "savedAt": 1797629291221,
   "meta": {
     "eyebrow": "NYC · DC · BOSTON",
     "title": "NYC Christmas Adventure",
@@ -203,66 +217,812 @@
     "footer": "Merry Christmas! 🎄"
   },
   "stops": [
-    { "id": "s1", "date": "DEC 23–24", "title": "Seattle → Newark", "detail": "Flight: 10:12 PM – 6:40 AM (+1)", "tag": "Arrival · EWR" },
-    { "id": "s2", "date": "DEC 24–27", "title": "New York City", "detail": "Hotel: Harmony Suites, Secaucus", "tag": "3 nights" },
-    { "id": "s3", "date": "DEC 28", "title": "New York City → Washington, DC", "detail": "Travel: 6:32 AM – 9:53 AM", "tag": "" },
-    { "id": "s4", "date": "DEC 29–30", "title": "Washington, DC → Boston", "detail": "Travel: 10:00 PM – 10:14 AM (+1)", "tag": "" },
-    { "id": "s5", "date": "DEC 30–31", "title": "Boston → New Jersey · Rental car", "detail": "Estimated drive: 4–5 hours; allow 5–6 hours.", "tag": "Compact SUV · confirmed rental" },
-    { "id": "s6", "date": "JAN 5", "title": "Newark → Seattle", "detail": "Flight: 9:00 AM – 12:17 PM", "tag": "" }
+    {
+      "id": "s1",
+      "date": "DEC 23–24",
+      "title": "Seattle → Newark",
+      "detail": "Flight: 10:12 PM – 6:40 AM (+1)",
+      "tag": "Arrival · EWR"
+    },
+    {
+      "id": "s2",
+      "date": "DEC 24–27",
+      "title": "New York City",
+      "detail": "Hotel: Harmony Suites, Secaucus",
+      "tag": "3 nights"
+    },
+    {
+      "id": "s3",
+      "date": "DEC 28",
+      "title": "New York City → Washington, DC",
+      "detail": "Travel: 6:32 AM – 9:53 AM",
+      "tag": ""
+    },
+    {
+      "id": "s4",
+      "date": "DEC 29–30",
+      "title": "Washington, DC → Boston",
+      "detail": "Travel: 10:00 PM – 10:14 AM (+1)",
+      "tag": ""
+    },
+    {
+      "id": "s5",
+      "date": "DEC 30–31",
+      "title": "Boston → New Jersey · Rental car",
+      "detail": "Estimated drive: 4–5 hours; allow 5–6 hours.",
+      "tag": "Compact SUV · confirmed rental"
+    },
+    {
+      "id": "s6",
+      "date": "JAN 5",
+      "title": "Newark → Seattle",
+      "detail": "Flight: 9:00 AM – 12:17 PM",
+      "tag": ""
+    }
   ],
   "days": [
-    { "id": "d1", "label": "Dec 23–24 · Seattle → Newark", "items": [
-      { "id": "d1a", "time": "10:12 PM", "title": "Depart Seattle", "note": "Flight to Newark (EWR)." },
-      { "id": "d1b", "time": "6:40 AM (+1)", "title": "Arrive Newark (EWR)", "note": "" }
-    ]},
-    { "id": "d2", "label": "Dec 24–27 · New York City", "items": [
-      { "id": "d2a", "time": "Dec 24", "title": "Check in: Harmony Suites, Secaucus", "note": "3 nights." }
-    ]},
-    { "id": "d3", "label": "Dec 28 · NYC → Washington, DC", "items": [
-      { "id": "d3a", "time": "6:32 AM", "title": "Depart New York City", "note": "" },
-      { "id": "d3b", "time": "9:53 AM", "title": "Arrive Washington, DC", "note": "" }
-    ]},
-    { "id": "d4", "label": "Dec 29–30 · Washington, DC → Boston", "items": [
-      { "id": "d4a", "time": "10:00 PM", "title": "Depart Washington, DC", "note": "" },
-      { "id": "d4b", "time": "10:14 AM (+1)", "title": "Arrive Boston", "note": "" },
-      { "id": "d4c", "time": "Dec 30 · Noon", "title": "Pick up rental car (Enterprise)", "note": "Cambridge Central Square Station, 25 River St, Cambridge, MA 02139.\nCompact SUV · confirmed rental." }
-    ]},
-    { "id": "d5", "label": "Dec 31 · Boston → New Jersey", "items": [
-      { "id": "d5a", "time": "By 6:00 AM", "title": "Leave Cambridge (if driving Dec 31)", "note": "Estimated drive: 4–5 hours; allow 5–6 hours." },
-      { "id": "d5b", "time": "By noon", "title": "Return rental car", "note": "5124–28 Kennedy Blvd, West New York, NJ 07093." }
-    ]},
-    { "id": "d6", "label": "Jan 5 · Newark → Seattle", "items": [
-      { "id": "d6a", "time": "5:45–6:00 AM", "title": "Leave for EWR (if staying in Secaucus)", "note": "Drive is estimated at 20–35 minutes; allow extra time for traffic." },
-      { "id": "d6b", "time": "7:00 AM", "title": "Arrive at the airport", "note": "" },
-      { "id": "d6c", "time": "9:00 AM", "title": "Flight to Seattle", "note": "Arrives 12:17 PM." }
-    ]}
+    {
+      "id": "d1",
+      "label": "Dec 23–24 · Seattle → Newark",
+      "items": [
+        {
+          "id": "d1a",
+          "time": "10:12 PM",
+          "title": "Depart Seattle",
+          "note": "Flight to Newark (EWR).",
+          "category": "Travel",
+          "section": "",
+          "map": "",
+          "link": "",
+          "done": false
+        },
+        {
+          "id": "d1b",
+          "time": "6:40 AM (+1)",
+          "title": "Arrive Newark (EWR)",
+          "note": "",
+          "category": "Travel",
+          "section": "",
+          "map": "",
+          "link": "",
+          "done": false
+        }
+      ],
+      "heading": "WED–THU · DEC 23–24",
+      "subtitle": "Seattle → Newark"
+    },
+    {
+      "id": "d2",
+      "label": "Dec 24 · Christmas Eve",
+      "heading": "THURSDAY · DEC 24",
+      "subtitle": "Christmas Eve · Arrival & NYC",
+      "items": [
+        {
+          "id": "d24-1",
+          "time": "6:40–7:10 AM",
+          "title": "Land at Newark (EWR)",
+          "category": "Travel",
+          "section": "01 · Arrival & rest",
+          "note": "Baggage and airport exit (30 min).",
+          "map": "Newark Liberty International Airport",
+          "link": "",
+          "done": false
+        },
+        {
+          "id": "d24-2",
+          "time": "7:10–7:50 AM",
+          "title": "Ride to stay",
+          "category": "Travel",
+          "section": "01 · Arrival & rest",
+          "note": "Rideshare to Harmony Suites, 455 Plaza Drive, Secaucus, NJ (30–40 min).",
+          "map": "https://www.google.com/maps/dir/?api=1&origin=Newark%20Liberty%20International%20Airport&destination=Harmony%20Suites%2C%20455%20Plaza%20Drive%2C%20Secaucus%2C%20NJ&travelmode=driving",
+          "link": "",
+          "done": false
+        },
+        {
+          "id": "d2a",
+          "time": "7:50–8:30 AM",
+          "title": "Bag drop & freshen up · Check in: Harmony Suites, Secaucus",
+          "category": "Travel",
+          "section": "01 · Arrival & rest",
+          "note": "Drop bags; confirm early luggage storage.\nHotel: Harmony Suites, Secaucus · 3 nights.",
+          "map": "Harmony Suites, 455 Plaza Drive, Secaucus, NJ",
+          "link": "",
+          "done": false
+        },
+        {
+          "id": "d24-3",
+          "time": "8:30–9:30 AM",
+          "title": "Bus 320 · Plaza Dr at Harmon Meadow Blvd to Port Authority",
+          "category": "Travel",
+          "section": "01 · Arrival & rest",
+          "note": "Bus 320 from Plaza Dr at Harmon Meadow Blvd (stop 21626) to Port Authority. Check holiday departures.",
+          "map": "https://www.google.com/maps/dir/?api=1&origin=Plaza%20Dr%20%26%20Harmon%20Meadow%20Blvd%2C%20Secaucus%2C%20NJ&destination=Port%20Authority%20Bus%20Terminal%2C%20New%20York%2C%20NY&travelmode=transit",
+          "link": "https://www.njtransit.com",
+          "done": false
+        },
+        {
+          "id": "d24-4",
+          "time": "9:30–10:00 AM",
+          "title": "Grand Central Terminal",
+          "category": "Must see",
+          "section": "01 · Arrival & rest",
+          "note": "7 train: Times Sq–42 St → Grand Central–42 St. Main Concourse, celestial ceiling; optional train show and Chrysler Building exterior.",
+          "map": "Grand Central Terminal, New York, NY",
+          "link": "https://www.grandcentralterminal.com",
+          "done": false
+        },
+        {
+          "id": "d24-5",
+          "time": "10:00–10:40 AM",
+          "title": "Breakfast",
+          "category": "Meal",
+          "section": "01 · Arrival & rest",
+          "note": "Near Grand Central.",
+          "map": "",
+          "link": "",
+          "done": false
+        },
+        {
+          "id": "d24-6",
+          "time": "10:40–11:20 AM",
+          "title": "Subway · Grand Central–42 St to 14 St–Union Sq",
+          "category": "Travel",
+          "section": "01 · Arrival & rest",
+          "note": "Downtown 4/5/6 to 14 St–Union Sq; walk 10–15 min to Washington Square Park.",
+          "map": "https://www.google.com/maps/dir/?api=1&origin=Grand%20Central%20Terminal%2C%20New%20York%2C%20NY&destination=Washington%20Square%20Park%2C%20New%20York%2C%20NY&travelmode=transit",
+          "link": "https://new.mta.info",
+          "done": false
+        },
+        {
+          "id": "d24-7",
+          "time": "11:20 AM–12:00 PM",
+          "title": "Greenwich Village & Washington Square Park",
+          "category": "Must see",
+          "section": "02 · Holiday markets",
+          "note": "Village streets and Washington Square Arch.",
+          "map": "Washington Square Park, New York, NY",
+          "link": "",
+          "done": false
+        },
+        {
+          "id": "d24-8",
+          "time": "12:00–12:40 PM",
+          "title": "Union Square Holiday Market",
+          "category": "Must see",
+          "section": "02 · Holiday markets",
+          "note": "Final market day. Holiday hours may vary.",
+          "map": "Union Square Holiday Market, New York, NY",
+          "link": "https://www.urbanspacenyc.com",
+          "done": false
+        },
+        {
+          "id": "d24-9",
+          "time": "12:40–1:40 PM",
+          "title": "Macy’s Christmas Shopping & Herald Holiday Fair",
+          "category": "Must see",
+          "section": "02 · Holiday markets",
+          "note": "Walk Broadway or subway to 34 St–Herald Sq. Macy’s windows and holiday stalls; optional Flatiron, Madison Square Park and Greeley Square carousel ($10).",
+          "map": "Macy’s Herald Square, New York, NY",
+          "link": "https://www.macys.com",
+          "done": false
+        },
+        {
+          "id": "d24-10",
+          "time": "1:40–2:20 PM",
+          "title": "Lunch",
+          "category": "Meal",
+          "section": "02 · Holiday markets",
+          "note": "Near Herald Square.",
+          "map": "",
+          "link": "",
+          "done": false
+        },
+        {
+          "id": "d24-11",
+          "time": "2:20–2:45 PM",
+          "title": "Travel to Fifth Avenue",
+          "category": "Travel",
+          "section": "02 · Holiday markets",
+          "note": "Uptown N/R/W: 34 St–Herald Sq → 5 Av–59 St.",
+          "map": "https://www.google.com/maps/dir/?api=1&origin=34%20St%E2%80%93Herald%20Sq%20Station%2C%20New%20York%2C%20NY&destination=5%20Av/59%20St%20Station%2C%20New%20York%2C%20NY&travelmode=transit",
+          "link": "https://new.mta.info",
+          "done": false
+        },
+        {
+          "id": "d24-12",
+          "time": "2:45–3:15 PM",
+          "title": "Fifth Avenue Christmas windows & shopping",
+          "category": "Must see",
+          "section": "03 · Fifth Avenue & sunset",
+          "note": "Apple, Bergdorf Goodman, Tiffany, Louis Vuitton, Snowflake and Cartier windows.",
+          "map": "Fifth Avenue & 57th Street, New York, NY",
+          "link": "",
+          "done": false
+        },
+        {
+          "id": "d24-13",
+          "time": "3:15–3:30 PM",
+          "title": "St. Patrick’s Cathedral",
+          "category": "Must see",
+          "section": "03 · Fifth Avenue & sunset",
+          "note": "Exterior at 50th St; enter if access permits.",
+          "map": "St. Patrick’s Cathedral, New York, NY",
+          "link": "https://saintpatrickscathedral.org",
+          "done": false
+        },
+        {
+          "id": "d24-14",
+          "time": "3:30–4:50 PM",
+          "title": "Sunset · Pier 84",
+          "category": "Recommended",
+          "section": "03 · Fifth Avenue & sunset",
+          "note": "Free Hudson River sunset ~4:33 PM. Walk or crosstown bus; arrive by 4:15 PM.",
+          "map": "Pier 84, Hudson River Park, New York, NY",
+          "link": "https://hudsonriverpark.org",
+          "done": false
+        },
+        {
+          "id": "d24-15",
+          "time": "4:50–5:25 PM",
+          "title": "Return to Midtown",
+          "category": "Travel",
+          "section": "03 · Fifth Avenue & sunset",
+          "note": "Walk or crosstown bus to Theater District (25–35 min).",
+          "map": "https://www.google.com/maps/dir/?api=1&origin=Pier%2084%2C%20Hudson%20River%20Park%2C%20New%20York%2C%20NY&destination=Theater%20District%2C%20New%20York%2C%20NY&travelmode=transit",
+          "link": "https://new.mta.info",
+          "done": false
+        },
+        {
+          "id": "d24-16",
+          "time": "5:25–6:15 PM",
+          "title": "Dinner",
+          "category": "Meal",
+          "section": "04 · Christmas lights",
+          "note": "Near Rockefeller Center or Radio City.",
+          "map": "",
+          "link": "",
+          "done": false
+        },
+        {
+          "id": "d24-17",
+          "time": "6:15–7:30 PM",
+          "title": "Rockefeller Center & Saks Fifth Avenue light show",
+          "category": "Must see",
+          "section": "04 · Christmas lights",
+          "note": "Saks lights, Rockefeller tree, angels and rink. Optional Lotte Palace tree; confirm access and show schedule.",
+          "map": "Rockefeller Center Christmas Tree, New York, NY",
+          "link": "https://www.rockefellercenter.com",
+          "done": false
+        },
+        {
+          "id": "d24-18",
+          "time": "7:30–8:10 PM",
+          "title": "Radio City Music Hall & Sixth Avenue decorations",
+          "category": "Must see",
+          "section": "04 · Christmas lights",
+          "note": "Radio City exterior, giant red ornaments and Sixth Avenue lights.",
+          "map": "Radio City Music Hall, New York, NY",
+          "link": "",
+          "done": false
+        },
+        {
+          "id": "d24-19",
+          "time": "8:10–8:50 PM",
+          "title": "Times Square",
+          "category": "Must see",
+          "section": "04 · Christmas lights",
+          "note": "Nighttime billboards and photos.",
+          "map": "Times Square, New York, NY",
+          "link": "",
+          "done": false
+        },
+        {
+          "id": "d24-20",
+          "time": "8:50–10:05 PM",
+          "title": "Bus 320 · Port Authority to Harmony Suites",
+          "category": "Travel",
+          "section": "04 · Christmas lights",
+          "note": "Bus 320 from Port Authority to Harmon Meadow; confirm holiday gate and departure.",
+          "map": "https://www.google.com/maps/dir/?api=1&origin=Port%20Authority%20Bus%20Terminal%2C%20New%20York%2C%20NY&destination=Harmony%20Suites%2C%20455%20Plaza%20Drive%2C%20Secaucus%2C%20NJ&travelmode=transit",
+          "link": "https://www.njtransit.com",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "d25",
+      "label": "Dec 25 · Christmas Day",
+      "heading": "FRIDAY · DEC 25",
+      "subtitle": "Christmas Day",
+      "items": [
+        {
+          "id": "d25-21",
+          "time": "7:45–8:45 AM",
+          "title": "Bus to Manhattan",
+          "category": "Travel",
+          "section": "01 · Roosevelt Island",
+          "note": "Bus 320: Plaza Dr at Harmon Meadow Blvd → Port Authority.",
+          "map": "https://www.google.com/maps/dir/?api=1&origin=Plaza%20Dr%20%26%20Harmon%20Meadow%20Blvd%2C%20Secaucus%2C%20NJ&destination=Port%20Authority%20Bus%20Terminal%2C%20New%20York%2C%20NY&travelmode=transit",
+          "link": "https://www.njtransit.com",
+          "done": false
+        },
+        {
+          "id": "d25-22",
+          "time": "8:45–9:15 AM",
+          "title": "Breakfast",
+          "category": "Meal",
+          "section": "01 · Roosevelt Island",
+          "note": "Midtown Manhattan.",
+          "map": "Midtown Manhattan, New York, NY",
+          "link": "",
+          "done": false
+        },
+        {
+          "id": "d25-23",
+          "time": "9:15–9:45 AM",
+          "title": "Subway to Roosevelt Island Tram",
+          "category": "Travel",
+          "section": "01 · Roosevelt Island",
+          "note": "Uptown E: 42 St–Port Authority → Lexington Av/53 St; walk to 2nd Ave & E 60th St.",
+          "map": "https://www.google.com/maps/dir/?api=1&origin=Port%20Authority%20Bus%20Terminal%2C%20New%20York%2C%20NY&destination=Roosevelt%20Island%20Tramway%2C%202nd%20Ave%20%26%20E%2060th%20St%2C%20New%20York%2C%20NY&travelmode=transit",
+          "link": "https://new.mta.info",
+          "done": false
+        },
+        {
+          "id": "d25-24",
+          "time": "9:45–11:45 AM",
+          "title": "Roosevelt Island Tram & waterfront",
+          "category": "Must see",
+          "section": "01 · Roosevelt Island",
+          "note": "Round-trip tram, waterfront, Southpoint Park and skyline photos.",
+          "map": "Roosevelt Island Tramway, New York, NY",
+          "link": "https://rioc.ny.gov",
+          "done": false
+        },
+        {
+          "id": "d25-25",
+          "time": "11:45 AM–12:35 PM",
+          "title": "Subway to Financial District",
+          "category": "Travel",
+          "section": "01 · Roosevelt Island",
+          "note": "Downtown 4/5: Lexington Av/59 St → Bowling Green.",
+          "map": "https://www.google.com/maps/dir/?api=1&origin=Lexington%20Av/59%20St%20Station%2C%20New%20York%2C%20NY&destination=Bowling%20Green%20Station%2C%20New%20York%2C%20NY&travelmode=transit",
+          "link": "https://new.mta.info",
+          "done": false
+        },
+        {
+          "id": "d25-26",
+          "time": "12:35–1:00 PM",
+          "title": "Charging Bull & Wall Street Christmas tree",
+          "category": "Must see",
+          "section": "02 · Financial District",
+          "note": "Charging Bull, NYSE Christmas tree and Federal Hall exterior.",
+          "map": "Charging Bull, New York, NY",
+          "link": "https://www.nps.gov/feha/",
+          "done": false
+        },
+        {
+          "id": "d25-27",
+          "time": "1:00–1:40 PM",
+          "title": "Lunch",
+          "category": "Meal",
+          "section": "02 · Financial District",
+          "note": "Financial District; confirm holiday hours.",
+          "map": "Financial District, New York, NY",
+          "link": "",
+          "done": false
+        },
+        {
+          "id": "d25-28",
+          "time": "1:40–2:20 PM",
+          "title": "Oculus & 9/11 Memorial plaza",
+          "category": "Must see",
+          "section": "02 · Financial District",
+          "note": "Oculus and outdoor memorial pools. Free; no ticket required.",
+          "map": "9/11 Memorial, New York, NY",
+          "link": "https://www.911memorial.org",
+          "done": false
+        },
+        {
+          "id": "d25-29",
+          "time": "2:20–3:00 PM",
+          "title": "South Street Seaport & Pier 17",
+          "category": "Must see",
+          "section": "02 · Financial District",
+          "note": "Fulton Street, holiday tree, historic streets and Pier 17 waterfront.",
+          "map": "Pier 17, South Street Seaport, New York, NY",
+          "link": "https://www.theseaport.nyc",
+          "done": false
+        },
+        {
+          "id": "d25-30",
+          "time": "Christmas Day · conditional",
+          "title": "Santa’s Winter Wonderland · Pier 15",
+          "category": "Optional",
+          "section": "03 · Brooklyn & sunset",
+          "note": "45–60 min; tickets advertised from $15. Friday opens 4 PM; only visit if an earlier holiday slot is available, otherwise Dec 26. Not booked.",
+          "map": "Pier 15, South Street, New York, NY",
+          "link": "",
+          "done": false
+        },
+        {
+          "id": "d25-31",
+          "time": "3:00–3:50 PM",
+          "title": "Walk across Brooklyn Bridge",
+          "category": "Must see",
+          "section": "03 · Brooklyn & sunset",
+          "note": "Walk from Manhattan to Brooklyn; allow for crowds.",
+          "map": "Brooklyn Bridge, New York, NY",
+          "link": "",
+          "done": false
+        },
+        {
+          "id": "d25-32",
+          "time": "3:50–4:15 PM",
+          "title": "DUMBO",
+          "category": "Must see",
+          "section": "03 · Brooklyn & sunset",
+          "note": "Washington St & Water St: Manhattan Bridge photo spot.",
+          "map": "Washington St & Water St, Brooklyn, NY",
+          "link": "",
+          "done": false
+        },
+        {
+          "id": "d25-33",
+          "time": "4:15–5:15 PM",
+          "title": "Sunset · Pebble Beach & Brooklyn Bridge Park",
+          "category": "Must see",
+          "section": "04 · Christmas lights",
+          "note": "Sunset ~4:34 PM; skyline photos and Jane’s Carousel exterior.",
+          "map": "Pebble Beach, Brooklyn Bridge Park, Brooklyn, NY",
+          "link": "https://www.brooklynbridgepark.org",
+          "done": false
+        },
+        {
+          "id": "d25-34",
+          "time": "5:15–6:30 PM",
+          "title": "Travel to Dyker Heights",
+          "category": "Travel",
+          "section": "04 · Christmas lights",
+          "note": "Walk to Jay St–MetroTech; Bay Ridge-bound R to 86 St, then walk to 11th Ave.",
+          "map": "https://www.google.com/maps/dir/?api=1&origin=Brooklyn%20Bridge%20Park%2C%20Brooklyn%2C%20NY&destination=84th%20St%20%26%2011th%20Ave%2C%20Brooklyn%2C%20NY&travelmode=transit",
+          "link": "https://new.mta.info",
+          "done": false
+        },
+        {
+          "id": "d25-35",
+          "time": "6:30–8:15 PM",
+          "title": "Dyker Heights Christmas lights",
+          "category": "Must see",
+          "section": "04 · Christmas lights",
+          "note": "83rd–86th Streets, 11th–13th Avenues. Free outdoor lights.",
+          "map": "Dyker Heights Christmas Lights, Brooklyn, NY",
+          "link": "",
+          "done": false
+        },
+        {
+          "id": "d25-36",
+          "time": "8:15–9:15 PM",
+          "title": "Dinner",
+          "category": "Meal",
+          "section": "04 · Christmas lights",
+          "note": "Dyker Heights or Bay Ridge; confirm holiday hours.",
+          "map": "Bay Ridge, Brooklyn, NY",
+          "link": "",
+          "done": false
+        },
+        {
+          "id": "d25-37",
+          "time": "9:15–11:15 PM",
+          "title": "Ride to stay",
+          "category": "Travel",
+          "section": "04 · Christmas lights",
+          "note": "R from 86 St to Times Sq–42 St; bus 320 from Port Authority to Harmony Suites.",
+          "map": "https://www.google.com/maps/dir/?api=1&origin=86%20St%20Station%20%28R%29%2C%20Brooklyn%2C%20NY&destination=Harmony%20Suites%2C%20455%20Plaza%20Drive%2C%20Secaucus%2C%20NJ&travelmode=transit",
+          "link": "https://www.njtransit.com",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "d26",
+      "label": "Dec 26 · Bryant Park",
+      "heading": "SATURDAY · DEC 26",
+      "subtitle": "December 26",
+      "items": [
+        {
+          "id": "d26-38",
+          "time": "7:30–8:30 AM",
+          "title": "Bus to Manhattan",
+          "category": "Travel",
+          "section": "",
+          "note": "Bus 320: Plaza Dr at Harmon Meadow Blvd → Port Authority.",
+          "map": "https://www.google.com/maps/dir/?api=1&origin=Plaza%20Dr%20%26%20Harmon%20Meadow%20Blvd%2C%20Secaucus%2C%20NJ&destination=Port%20Authority%20Bus%20Terminal%2C%20New%20York%2C%20NY&travelmode=transit",
+          "link": "https://www.njtransit.com",
+          "done": false
+        },
+        {
+          "id": "d26-39",
+          "time": "8:30–9:00 AM",
+          "title": "Breakfast",
+          "category": "Meal",
+          "section": "",
+          "note": "Near Bryant Park.",
+          "map": "Bryant Park, New York, NY",
+          "link": "",
+          "done": false
+        },
+        {
+          "id": "d26-40",
+          "time": "9:00–10:20 AM",
+          "title": "Ice skating · Bryant Park",
+          "category": "Must see",
+          "section": "",
+          "note": "Target 9:30 AM; 50 min on ice, arrive 30 min early. Rentals from $29; exact price unconfirmed. Not booked.",
+          "map": "The Rink at Bryant Park, New York, NY",
+          "link": "https://bryantpark.org",
+          "done": false
+        },
+        {
+          "id": "d26-41",
+          "time": "10:20–11:15 AM",
+          "title": "Bryant Park Winter Village",
+          "category": "Must see",
+          "section": "",
+          "note": "Holiday shops and decorations; Saturday opening 10 AM.",
+          "map": "Bryant Park Winter Village, New York, NY",
+          "link": "https://bryantpark.org",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "d27",
+      "label": "Dec 27 · New York City",
+      "heading": "SUNDAY · DEC 27",
+      "subtitle": "December 27",
+      "items": []
+    },
+    {
+      "id": "d3",
+      "label": "Dec 28 · NYC → Washington, DC",
+      "items": [
+        {
+          "id": "d3a",
+          "time": "6:32 AM",
+          "title": "Depart New York City",
+          "note": "",
+          "category": "Travel",
+          "section": "",
+          "map": "",
+          "link": "",
+          "done": false
+        },
+        {
+          "id": "d3b",
+          "time": "9:53 AM",
+          "title": "Arrive Washington, DC",
+          "note": "",
+          "category": "Travel",
+          "section": "",
+          "map": "",
+          "link": "",
+          "done": false
+        }
+      ],
+      "heading": "MONDAY · DEC 28",
+      "subtitle": "New York City → Washington, DC"
+    },
+    {
+      "id": "d4",
+      "label": "Dec 29–30 · Washington, DC → Boston",
+      "items": [
+        {
+          "id": "d4a",
+          "time": "10:00 PM",
+          "title": "Depart Washington, DC",
+          "note": "",
+          "category": "Travel",
+          "section": "",
+          "map": "",
+          "link": "",
+          "done": false
+        },
+        {
+          "id": "d4b",
+          "time": "10:14 AM (+1)",
+          "title": "Arrive Boston",
+          "note": "",
+          "category": "Travel",
+          "section": "",
+          "map": "",
+          "link": "",
+          "done": false
+        },
+        {
+          "id": "d4c",
+          "time": "Dec 30 · Noon",
+          "title": "Pick up rental car (Enterprise)",
+          "note": "Cambridge Central Square Station, 25 River St, Cambridge, MA 02139.\nCompact SUV · confirmed rental.",
+          "category": "Travel",
+          "section": "",
+          "map": "",
+          "link": "",
+          "done": false
+        }
+      ],
+      "heading": "TUE–WED · DEC 29–30",
+      "subtitle": "Washington, DC → Boston"
+    },
+    {
+      "id": "d5",
+      "label": "Dec 31 · Boston → New Jersey",
+      "items": [
+        {
+          "id": "d5a",
+          "time": "By 6:00 AM",
+          "title": "Leave Cambridge (if driving Dec 31)",
+          "note": "Estimated drive: 4–5 hours; allow 5–6 hours.",
+          "category": "Travel",
+          "section": "",
+          "map": "",
+          "link": "",
+          "done": false
+        },
+        {
+          "id": "d5b",
+          "time": "By noon",
+          "title": "Return rental car",
+          "note": "5124–28 Kennedy Blvd, West New York, NJ 07093.",
+          "category": "Travel",
+          "section": "",
+          "map": "",
+          "link": "",
+          "done": false
+        }
+      ],
+      "heading": "THURSDAY · DEC 31",
+      "subtitle": "Boston → New Jersey · Rental car"
+    },
+    {
+      "id": "d6",
+      "label": "Jan 5 · Newark → Seattle",
+      "items": [
+        {
+          "id": "d6a",
+          "time": "5:45–6:00 AM",
+          "title": "Leave for EWR (if staying in Secaucus)",
+          "note": "Drive is estimated at 20–35 minutes; allow extra time for traffic.",
+          "category": "Travel",
+          "section": "",
+          "map": "",
+          "link": "",
+          "done": false
+        },
+        {
+          "id": "d6b",
+          "time": "7:00 AM",
+          "title": "Arrive at the airport",
+          "note": "",
+          "category": "Travel",
+          "section": "",
+          "map": "",
+          "link": "",
+          "done": false
+        },
+        {
+          "id": "d6c",
+          "time": "9:00 AM",
+          "title": "Flight to Seattle",
+          "note": "Arrives 12:17 PM.",
+          "category": "Travel",
+          "section": "",
+          "map": "",
+          "link": "",
+          "done": false
+        }
+      ],
+      "heading": "TUESDAY · JAN 5",
+      "subtitle": "Newark → Seattle"
+    }
   ],
   "logistics": [
-    { "id": "l1", "label": "Rental car", "text": "Enterprise, Dec 30 at noon. Pick up at Cambridge Central Square Station, 25 River St, Cambridge, MA 02139. Return by noon on Dec 31 at 5124–28 Kennedy Blvd, West New York, NJ 07093." },
-    { "id": "l2", "label": "Driving suggestion", "text": "If driving on Dec 31, leave Cambridge by 6:00 AM and allow 5–6 hours." },
-    { "id": "l3", "label": "Jan 5 airport transfer", "text": "If staying in Secaucus, leave around 5:45–6:00 AM. The drive to EWR is estimated at 20–35 minutes; allow extra time for traffic. Aim to arrive by 7:00 AM for the 9:00 AM flight. Confirm the final hotel location. Rental car is returned Dec 31." }
+    {
+      "id": "l1",
+      "label": "Rental car",
+      "text": "Enterprise, Dec 30 at noon. Pick up at Cambridge Central Square Station, 25 River St, Cambridge, MA 02139. Return by noon on Dec 31 at 5124–28 Kennedy Blvd, West New York, NJ 07093."
+    },
+    {
+      "id": "l2",
+      "label": "Driving suggestion",
+      "text": "If driving on Dec 31, leave Cambridge by 6:00 AM and allow 5–6 hours."
+    },
+    {
+      "id": "l3",
+      "label": "Jan 5 airport transfer",
+      "text": "If staying in Secaucus, leave around 5:45–6:00 AM. The drive to EWR is estimated at 20–35 minutes; allow extra time for traffic. Aim to arrive by 7:00 AM for the 9:00 AM flight. Confirm the final hotel location. Rental car is returned Dec 31."
+    }
   ],
   "links": [
-    { "id": "k1", "label": "Open Boston-to-New-Jersey driving directions ↗", "url": "https://www.google.com/maps/dir/Cambridge+Central+Square+Station,+25+River+St,+Cambridge,+MA/5124-28+Kennedy+Blvd,+West+New+York,+NJ+07093/" },
-    { "id": "k2", "label": "Open Secaucus-to-Newark Airport directions ↗", "url": "https://www.google.com/maps/dir/Secaucus,+NJ/Newark+Liberty+International+Airport/" }
+    {
+      "id": "k1",
+      "label": "Open Boston-to-New-Jersey driving directions ↗",
+      "url": "https://www.google.com/maps/dir/Cambridge+Central+Square+Station,+25+River+St,+Cambridge,+MA/5124-28+Kennedy+Blvd,+West+New+York,+NJ+07093/"
+    },
+    {
+      "id": "k2",
+      "label": "Open Secaucus-to-Newark Airport directions ↗",
+      "url": "https://www.google.com/maps/dir/Secaucus,+NJ/Newark+Liberty+International+Airport/"
+    }
   ],
   "cities": [
-    { "id": "c1", "name": "Seattle" },
-    { "id": "c2", "name": "New York" },
-    { "id": "c3", "name": "Washington, DC" },
-    { "id": "c4", "name": "Boston" },
-    { "id": "c5", "name": "New Jersey" },
-    { "id": "c6", "name": "Seattle" }
+    {
+      "id": "c1",
+      "name": "Seattle"
+    },
+    {
+      "id": "c2",
+      "name": "New York"
+    },
+    {
+      "id": "c3",
+      "name": "Washington, DC"
+    },
+    {
+      "id": "c4",
+      "name": "Boston"
+    },
+    {
+      "id": "c5",
+      "name": "New Jersey"
+    },
+    {
+      "id": "c6",
+      "name": "Seattle"
+    }
   ],
   "tasks": [
-    { "id": "t1", "text": "Confirm final hotel location", "done": false },
-    { "id": "t2", "text": "Save flight details and boarding passes", "done": false },
-    { "id": "t3", "text": "Confirm rental car pickup and return", "done": false },
-    { "id": "t4", "text": "Plan NYC sightseeing and restaurants", "done": false },
-    { "id": "t5", "text": "Plan Washington, DC sightseeing", "done": false },
-    { "id": "t6", "text": "Plan Boston sightseeing and restaurants", "done": false },
-    { "id": "t7", "text": "Confirm Dec 31 driving plan", "done": false },
-    { "id": "t8", "text": "Plan Jan 5 airport transfer", "done": false }
+    {
+      "id": "t1",
+      "text": "Confirm final hotel location",
+      "done": false
+    },
+    {
+      "id": "t2",
+      "text": "Save flight details and boarding passes",
+      "done": false
+    },
+    {
+      "id": "t3",
+      "text": "Confirm rental car pickup and return",
+      "done": false
+    },
+    {
+      "id": "t4",
+      "text": "Plan NYC sightseeing and restaurants",
+      "done": false
+    },
+    {
+      "id": "t5",
+      "text": "Plan Washington, DC sightseeing",
+      "done": false
+    },
+    {
+      "id": "t6",
+      "text": "Plan Boston sightseeing and restaurants",
+      "done": false
+    },
+    {
+      "id": "t7",
+      "text": "Confirm Dec 31 driving plan",
+      "done": false
+    },
+    {
+      "id": "t8",
+      "text": "Plan Jan 5 airport transfer",
+      "done": false
+    }
   ],
   "notes": ""
 }
@@ -276,8 +1036,8 @@
 
     const SCHEMAS = {
       stops: { name: 'trip stop', fields: [['date', 'Date (e.g. DEC 24–27)', 'text', true], ['title', 'Title', 'text', true], ['detail', 'Details'], ['tag', 'Tag (optional)']] },
-      days: { name: 'day', fields: [['label', 'Tab label (e.g. Dec 26 · Museums)', 'text', true]] },
-      items: { name: 'plan item', fields: [['time', 'Time (e.g. 9:00 AM)'], ['title', 'Activity', 'text', true], ['note', 'Notes, address, confirmation #', 'textarea']] },
+      days: { name: 'day', fields: [['label', 'Tab label (e.g. Dec 26 · Museums)', 'text', true], ['heading', 'Date heading (e.g. SATURDAY · DEC 26)'], ['subtitle', 'Day title (e.g. Bryant Park & Midtown)']] },
+      items: { name: 'stop', fields: [['time', 'Time (e.g. 9:00–10:20 AM)'], ['title', 'Activity', 'text', true], ['category', 'Type', 'select'], ['section', 'Section heading (optional, e.g. 02 · Holiday markets)'], ['note', 'Notes, address, confirmation #', 'textarea'], ['map', 'Place for “Map & directions” (or paste a Google Maps link)', 'place'], ['link', 'Official site link (optional)', 'url']] },
       logistics: { name: 'logistics entry', fields: [['label', 'Label', 'text', true], ['text', 'Details', 'textarea']] },
       links: { name: 'link', fields: [['label', 'Link text', 'text', true], ['url', 'URL (https://…)', 'url', true]] },
       cities: { name: 'route place', fields: [['name', 'Place', 'text', true]] },
@@ -290,6 +1050,15 @@
     const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
     const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
     const safeUrl = (u) => { try { const x = new URL(u); return ['http:', 'https:'].includes(x.protocol) ? x.href : null; } catch { return null; } };
+    const CATEGORIES = ['Travel', 'Must see', 'Meal', 'Recommended', 'Optional'];
+    const hasScheme = (v) => /^[a-z][a-z0-9+.-]*:/i.test(v);
+    const mapHref = (m) => !m ? null : hasScheme(m) ? safeUrl(m) : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(m);
+    const catClass = (c) => 'cat-' + String(c).toLowerCase().replace(/[^a-z]+/g, '-');
+    function routeHref(day) {
+      const places = day.items.filter((i) => i.map && !hasScheme(i.map) && i.category !== 'Meal').map((i) => i.map);
+      const unique = places.filter((p, i) => p !== places[i - 1]).slice(0, 10);
+      return unique.length > 1 ? 'https://www.google.com/maps/dir/' + unique.map(encodeURIComponent).join('/') + '/' : null;
+    }
 
     function normalize(raw) {
       const d = structuredClone(DEFAULTS);
@@ -297,7 +1066,7 @@
       d.savedAt = Number(raw.savedAt) || 0;
       d.meta = { ...d.meta, ...(raw.meta || {}) };
       for (const k of LISTS) if (Array.isArray(raw[k])) d[k] = raw[k].filter((x) => x && typeof x === 'object').map((x) => ({ ...x, id: x.id || uid() }));
-      d.days.forEach((day) => { day.items = Array.isArray(day.items) ? day.items.map((x) => ({ ...x, id: x.id || uid() })) : []; });
+      d.days.forEach((day) => { day.items = Array.isArray(day.items) ? day.items.map((x) => ({ ...x, id: x.id || uid(), done: !!x.done })) : []; });
       d.notes = typeof raw.notes === 'string' ? raw.notes : '';
       return d;
     }
@@ -312,6 +1081,7 @@
     let data = load();
     let activeDay = data.days[0]?.id;
     let showRemainingOnly = false;
+    let showRemainingStops = false;
 
     function save() {
       data.savedAt = Date.now();
@@ -374,22 +1144,60 @@
       if (!data.days.some((d) => d.id === activeDay)) activeDay = data.days[0]?.id;
       $('#day-tabs').innerHTML = data.days.map((d) =>
         `<button class="tab${d.id === activeDay ? ' active' : ''}" role="tab" aria-selected="${d.id === activeDay}" data-tab="${esc(d.id)}">${esc(d.label)}</button>`).join('');
-      $('#day-panels').innerHTML = data.days.map((d) => `
-        <div class="day${d.id === activeDay ? ' active' : ''}" role="tabpanel">
-          <p class="day-title">${esc(d.label)}</p>
-          <div class="agenda">
-            ${d.items.map((it) => `
-              <div class="agenda-item">
+      const tabs = $('#day-tabs'), activeTab = tabs.querySelector('.tab.active');
+      if (activeTab && (activeTab.offsetLeft < tabs.scrollLeft || activeTab.offsetLeft + activeTab.offsetWidth > tabs.scrollLeft + tabs.clientWidth)) {
+        tabs.scrollLeft = activeTab.offsetLeft - tabs.offsetLeft - 12;
+      }
+      $('#day-panels').innerHTML = data.days.map((d) => {
+        let lastSection = '';
+        const done = d.items.filter((i) => i.done).length;
+        const route = routeHref(d);
+        const rows = d.items.map((it) => {
+          let head = '';
+          if ((it.section || '') !== lastSection) {
+            lastSection = it.section || '';
+            if (lastSection) head = `<p class="section-head">${esc(lastSection)}</p>`;
+          }
+          const map = mapHref(it.map), link = it.link ? safeUrl(it.link) : null;
+          const links = [
+            map && `<a href="${esc(map)}" target="_blank" rel="noopener noreferrer">Map &amp; directions ↗</a>`,
+            link && `<a href="${esc(link)}" target="_blank" rel="noopener noreferrer">Details / official site ↗</a>`
+          ].filter(Boolean).join('');
+          return head + `
+              <div class="agenda-item${it.done ? ' done' : ''}"${showRemainingStops && it.done ? ' hidden' : ''}>
+                <input type="checkbox" data-stop="${esc(it.id)}" data-day="${esc(d.id)}" ${it.done ? 'checked' : ''} aria-label="Mark ${esc(it.title)} as done">
                 <div class="agenda-time">${esc(it.time)}</div>
-                <div><h3>${esc(it.title)}</h3>${it.note ? `<p>${esc(it.note)}</p>` : ''}</div>
+                <div>
+                  ${it.category ? `<span class="cat ${catClass(it.category)}">${esc(it.category)}</span>` : ''}
+                  <h3>${esc(it.title)}</h3>${it.note ? `<p>${esc(it.note)}</p>` : ''}
+                  ${links ? `<div class="item-links">${links}</div>` : ''}
+                </div>
                 ${ctrl('items', it.id, d.id)}
-              </div>`).join('') || '<p class="empty">Nothing planned yet. Turn on “Edit page” to add plans.</p>'}
+              </div>`;
+        }).join('');
+        return `
+        <div class="day${d.id === activeDay ? ' active' : ''}" role="tabpanel">
+          <div class="day-head">
+            <div>
+              ${d.heading ? `<div class="eyebrow">${esc(d.heading)}</div>` : ''}
+              <h3>${esc(d.subtitle || d.label)}</h3>
+              ${d.items.length ? `<span class="details">${done} of ${d.items.length} stops done</span>` : ''}
+            </div>
+            <div class="day-filter">
+              <button class="small${showRemainingStops ? '' : ' primary'}" data-stopfilter="all">All stops</button>
+              <button class="small${showRemainingStops ? ' primary' : ''}" data-stopfilter="remaining">Remaining</button>
+              ${route ? `<a href="${esc(route)}" target="_blank" rel="noopener noreferrer">Route overview · Subway, bus &amp; walking ↗</a>` : ''}
+            </div>
+          </div>
+          <div class="agenda">
+            ${rows || '<p class="empty">Nothing planned yet. Turn on “Edit page” to add stops.</p>'}
           </div>
           <div class="day-actions edit-only">
-            <button class="small primary" data-act="add" data-kind="items" data-day="${esc(d.id)}">+ Add plan item</button>
+            <button class="small primary" data-act="add" data-kind="items" data-day="${esc(d.id)}">+ Add stop</button>
             ${ctrl('days', d.id).replace('class="ctrl edit-only"', 'class="ctrl"')}
           </div>
-        </div>`).join('') || '<p class="empty">No days yet. Turn on “Edit page” and add a day.</p>';
+        </div>`;
+      }).join('') || '<p class="empty">No days yet. Turn on “Edit page” and add a day.</p>';
     }
 
     function renderTasks() {
@@ -416,7 +1224,9 @@
           <h2>${kind === 'meta' ? 'Edit' : item ? 'Edit' : 'Add'} ${esc(schema.name)}</h2>
           ${schema.fields.map(([key, label, type, req]) => `
             <label>${esc(label)}${req ? ' *' : ''}
-              ${type === 'textarea' ? `<textarea name="${key}" rows="4"></textarea>` : `<input name="${key}" type="${type === 'url' ? 'url' : 'text'}" autocomplete="off">`}
+              ${type === 'textarea' ? `<textarea name="${key}" rows="4"></textarea>`
+                : type === 'select' ? `<select name="${key}"><option value="">—</option>${CATEGORIES.map((c) => `<option>${esc(c)}</option>`).join('')}</select>`
+                : `<input name="${key}" type="${type === 'url' ? 'url' : 'text'}" autocomplete="off">`}
             </label>`).join('')}
           <p class="error" hidden></p>
           <div class="dlg-actions">
@@ -435,6 +1245,7 @@
           const v = form.elements[key].value.trim();
           if (req && !v) return showError(form, `${label.replace(/\s*\(.*\)/, '')} is required.`);
           if (type === 'url' && v && !safeUrl(v)) return showError(form, 'Enter a full link starting with https://');
+          if (type === 'place' && v && hasScheme(v) && !safeUrl(v)) return showError(form, 'Enter a place name or a link starting with https://');
           vals[key] = v;
         }
         onSave(vals);
@@ -451,6 +1262,8 @@
     document.addEventListener('click', (e) => {
       const tab = e.target.closest('[data-tab]');
       if (tab) { activeDay = tab.dataset.tab; renderDays(); return; }
+      const filter = e.target.closest('[data-stopfilter]');
+      if (filter) { showRemainingStops = filter.dataset.stopfilter === 'remaining'; renderDays(); return; }
 
       const btn = e.target.closest('[data-act]');
       if (!btn) return;
@@ -462,7 +1275,7 @@
         return openEditor(kind, null, (v) => {
           const item = { id: uid(), ...v };
           if (kind === 'days') { item.items = []; activeDay = item.id; }
-          if (kind === 'tasks') item.done = false;
+          if (kind === 'tasks' || kind === 'items') item.done = false;
           listFor(kind, day).push(item);
           commit();
         });
@@ -485,6 +1298,20 @@
         commit();
       }
     });
+
+    $('#day-panels').addEventListener('change', (e) => {
+      const item = data.days.find((d) => d.id === e.target.dataset.day)?.items.find((i) => i.id === e.target.dataset.stop);
+      if (!item) return;
+      item.done = e.target.checked;
+      save();
+      renderDays();
+    });
+    $('#reset-stops').onclick = () => {
+      if (!confirm('Uncheck every stop on every day?')) return;
+      data.days.forEach((d) => d.items.forEach((i) => (i.done = false)));
+      showRemainingStops = false;
+      commit();
+    };
 
     $('#tasks').addEventListener('change', (e) => {
       const t = data.tasks.find((x) => x.id === e.target.dataset.task);
