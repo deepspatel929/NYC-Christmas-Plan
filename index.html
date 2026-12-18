@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b2a">
+  <title>NYC Christmas Adventure · 2026</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+  <style>
+    :root {
+      --ink:#18312f; --muted:#6b7c76; --paper:#fbfaf6; --card:#fffefa; --line:#e8e5dc;
+      --green:#315e50; --deep:#102b2a; --red:#a94f42; --gold:#b18b4c; --soft:#f1f3ed;
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:var(--paper); font:16px/1.55 Georgia,"Times New Roman",serif; }
+    button, input, textarea { font:inherit; color:inherit; }
+    a { color:var(--green); }
+
+    .toolbar { position:sticky; top:0; z-index:20; display:flex; flex-wrap:wrap; gap:6px; align-items:center; justify-content:center;
+      padding:8px 12px; background:rgba(251,250,246,.95); border-bottom:1px solid var(--line); backdrop-filter:blur(10px); }
+    .toolbar .status { font:12px Arial,sans-serif; color:var(--muted); margin-left:6px; min-width:90px; }
+    button { border:1px solid var(--line); border-radius:99px; padding:7px 13px; background:white; cursor:pointer; font:13px Arial,sans-serif; }
+    button:hover { border-color:var(--green); }
+    button.primary, button[aria-pressed="true"] { background:var(--green); border-color:var(--green); color:white; }
+    button.danger { color:var(--red); }
+    button.small { padding:4px 10px; font-size:12px; }
+
+    .snow { text-align:center; color:#a8bdb5; letter-spacing:.55em; padding:22px 8px 4px; }
+    header { max-width:900px; margin:auto; padding:18px 24px 28px; text-align:center; }
+    .eyebrow { font:700 11px/1.4 Arial,sans-serif; letter-spacing:.28em; color:var(--green); text-transform:uppercase; }
+    h1 { font-size:clamp(34px,6vw,58px); line-height:1.05; margin:14px 0 10px; font-weight:500; }
+    h1 .star { color:var(--gold); }
+    .subtitle { color:var(--muted); font-size:18px; }
+
+    nav.sections { display:flex; justify-content:center; flex-wrap:wrap; gap:4px; padding:0 12px; }
+    nav.sections a { text-decoration:none; color:var(--muted); padding:6px 10px; border-radius:99px; font:12px Arial,sans-serif; }
+    nav.sections a:hover { background:var(--soft); color:var(--green); }
+
+    main { max-width:900px; padding:0 20px 70px; margin:auto; }
+    .panel { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:22px; margin:18px 0; box-shadow:0 5px 24px #263b3210; scroll-margin-top:60px; }
+    .panel-head { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:16px; }
+    h2 { font-size:23px; font-weight:500; margin:0; }
+    .details { color:var(--muted); font:14px/1.7 Arial,sans-serif; }
+    .details strong { color:var(--ink); }
+    .empty { color:var(--muted); font:italic 14px Arial,sans-serif; padding:8px 0; }
+
+    .timeline { display:grid; }
+    .stop { display:grid; grid-template-columns:112px 1fr auto; gap:16px; padding:16px 0; border-top:1px solid var(--line); }
+    .stop:first-child { border-top:0; padding-top:0; }
+    .date { font:700 11px/1.5 Arial,sans-serif; letter-spacing:.1em; color:var(--red); text-transform:uppercase; }
+    .stop h3 { font-size:18px; margin:0 0 4px; font-weight:600; }
+    .stop p { margin:0; color:var(--muted); font-size:14px; }
+    .tag { display:inline-block; border:1px solid var(--line); border-radius:99px; padding:3px 9px; font:11px Arial,sans-serif; color:var(--green); margin:6px 4px 0 0; }
+
+    .tabs { display:flex; gap:6px; overflow-x:auto; padding-bottom:12px; }
+    .tab { white-space:nowrap; border-radius:12px; color:var(--muted); }
+    .tab.active { background:var(--deep); border-color:var(--deep); color:white; }
+    .agenda { display:grid; gap:10px; }
+    .agenda-item { display:grid; grid-template-columns:96px 1fr auto; gap:12px; padding:12px 14px; border:1px solid var(--line); border-radius:12px; background:white; }
+    .agenda-time { font:700 12px/1.6 Arial,sans-serif; color:var(--red); }
+    .agenda-item h3 { font-size:16px; margin:0 0 2px; font-weight:600; }
+    .agenda-item p { margin:0; color:var(--muted); font:13px/1.55 Arial,sans-serif; white-space:pre-line; }
+    .day-actions { display:flex; gap:6px; flex-wrap:wrap; margin-top:12px; }
+
+    .logistic { display:grid; grid-template-columns:1fr auto; gap:10px; }
+    .logistic p { margin:0 0 10px; white-space:pre-line; }
+
+    .route { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+    .city { display:inline-flex; align-items:center; gap:6px; background:var(--soft); border-radius:12px; padding:12px 15px; font-weight:600; }
+    .arrow { color:var(--gold); font-size:20px; }
+
+    .progress-track { height:7px; border-radius:20px; background:#e9e8df; overflow:hidden; margin:0 0 16px; }
+    .progress-fill { height:100%; width:0; background:var(--green); transition:width .2s; }
+    .checks { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:10px; }
+    .check { display:flex; gap:10px; align-items:flex-start; padding:11px; border:1px solid var(--line); border-radius:10px; font:14px Arial,sans-serif; background:white; }
+    .check label { display:flex; gap:10px; align-items:flex-start; flex:1; cursor:pointer; }
+    .check.done label span { color:var(--muted); text-decoration:line-through; }
+    input[type=checkbox] { accent-color:var(--green); margin-top:3px; }
+    .actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:15px; }
+
+    textarea.notes { width:100%; min-height:180px; resize:vertical; border:1px solid var(--line); border-radius:12px; padding:12px; background:white; font:14px/1.6 Arial,sans-serif; }
+
+    .ctrl { display:inline-flex; gap:2px; align-items:flex-start; }
+    .ctrl button { border:0; background:transparent; padding:2px 6px; border-radius:6px; color:var(--muted); font-size:14px; }
+    .ctrl button:hover { background:var(--soft); color:var(--ink); }
+    .ctrl button.del:hover { color:var(--red); }
+    body:not(.editing) .edit-only { display:none !important; }
+    body.editing .panel { outline:2px dashed #cfd9d1; outline-offset:3px; }
+    .edit-banner { display:none; max-width:900px; margin:0 auto; padding:0 20px; }
+    body.editing .edit-banner { display:block; }
+    .edit-banner p { background:#fff6e6; border:1px solid #ecd7ad; border-radius:12px; padding:10px 14px; font:13px Arial,sans-serif; margin:0; }
+
+    dialog { border:1px solid var(--line); border-radius:16px; padding:0; width:min(520px,92vw); box-shadow:0 20px 60px #0003; }
+    dialog::backdrop { background:#102b2a66; }
+    .editor { padding:22px; display:grid; gap:12px; }
+    .editor label { display:grid; gap:4px; font:600 12px Arial,sans-serif; color:var(--muted); }
+    .editor input, .editor textarea { border:1px solid var(--line); border-radius:9px; padding:9px 11px; font:14px Arial,sans-serif; color:var(--ink); background:white; }
+    .editor .error { color:var(--red); font:13px Arial,sans-serif; margin:0; }
+    .dlg-actions { display:flex; gap:8px; align-items:center; }
+    .dlg-actions .spacer { flex:1; }
+
+    footer { text-align:center; color:var(--muted); font-size:14px; padding:22px; }
+
+    @media (max-width:560px) {
+      .stop { grid-template-columns:1fr auto; gap:4px 10px; }
+      .stop .date { grid-column:1 / -1; }
+      .agenda-item { grid-template-columns:1fr auto; }
+      .agenda-time { grid-column:1 / -1; }
+      .panel { padding:18px; }
+    }
+    @media print {
+      .toolbar, nav.sections, .edit-only, .tabs, .actions, .edit-banner { display:none !important; }
+      .day { display:block !important; margin-bottom:14px; }
+      .day-title { display:block !important; }
+      .panel { box-shadow:none; break-inside:avoid; outline:0 !important; }
+    }
+    .day { display:none; } .day.active { display:block; }
+    .day-title { display:none; font:700 12px Arial,sans-serif; color:var(--green); margin:0 0 8px; }
+  </style>
+</head>
+<body>
+  <div class="toolbar" role="toolbar" aria-label="Page tools">
+    <button id="toggle-edit" aria-pressed="false">✎ Edit page</button>
+    <button id="export-json" title="Save your data as a JSON backup">Export</button>
+    <button id="import-json" title="Load a JSON backup">Import</button>
+    <button id="download-page" title="Download a standalone copy of this page with your edits built in">Download page</button>
+    <button id="print-page">Print</button>
+    <button id="restore" class="danger edit-only" title="Discard edits and restore the page's built-in itinerary">Restore defaults</button>
+    <span class="status" id="status" aria-live="polite"></span>
+    <input type="file" id="import-file" accept="application/json,.json" hidden>
+  </div>
+
+  <div class="snow" aria-hidden="true">❄ ❄ ❄ ❄ ❄ ❄ ❄ ❄ ❄</div>
+  <header>
+    <div class="eyebrow" id="eyebrow"></div>
+    <h1><span id="page-title"></span> <span class="star">✦</span></h1>
+    <div class="subtitle" id="subtitle"></div>
+    <p class="edit-only"><button class="small" data-act="edit-meta">✎ Edit title, dates &amp; labels</button></p>
+  </header>
+  <nav class="sections" aria-label="Sections">
+    <a href="#details">Trip details</a><a href="#plans">Day plans</a><a href="#logistics">Logistics</a>
+    <a href="#route">Route</a><a href="#progress">Progress</a><a href="#notes">Notes</a>
+  </nav>
+  <div class="edit-banner"><p><strong>Edit mode is on.</strong> Use ✎ to edit, ↑ ↓ to reorder, ✕ to delete, and “+ Add” buttons to add. Changes save automatically to this browser.</p></div>
+
+  <main>
+    <section class="panel" id="details">
+      <div class="panel-head"><h2>Trip details</h2><button class="small edit-only" data-act="add" data-kind="stops">+ Add stop</button></div>
+      <div class="timeline" id="stops"></div>
+      <p class="details" id="times-note"></p>
+    </section>
+
+    <section class="panel" id="plans">
+      <div class="panel-head"><h2>Day plans</h2><button class="small edit-only" data-act="add" data-kind="days">+ Add day</button></div>
+      <div class="tabs" id="day-tabs" role="tablist"></div>
+      <div id="day-panels"></div>
+    </section>
+
+    <section class="panel" id="logistics">
+      <div class="panel-head"><h2>Travel logistics</h2>
+        <span class="edit-only"><button class="small" data-act="add" data-kind="logistics">+ Add entry</button> <button class="small" data-act="add" data-kind="links">+ Add link</button></span>
+      </div>
+      <div id="logistics-list"></div>
+      <div id="links-list"></div>
+    </section>
+
+    <section class="panel" id="route">
+      <div class="panel-head"><h2 id="route-title"></h2><button class="small edit-only" data-act="add" data-kind="cities">+ Add place</button></div>
+      <div class="route" id="cities" aria-label="Trip route"></div>
+      <p class="details" id="route-note"></p>
+    </section>
+
+    <section class="panel" id="progress">
+      <div class="panel-head"><h2>🎄 Progress</h2><span id="count" class="details">0 completed</span></div>
+      <div class="progress-track"><div class="progress-fill" id="fill"></div></div>
+      <div class="checks" id="tasks"></div>
+      <div class="actions">
+        <button id="show-remaining">Show remaining</button><button id="show-all">Show all</button><button id="reset-checks">Reset checkpoints</button>
+        <button class="edit-only primary" data-act="add" data-kind="tasks">+ Add checkpoint</button>
+      </div>
+    </section>
+
+    <section class="panel" id="notes">
+      <div class="panel-head"><h2>Notes</h2><span class="details">Restaurants, confirmations, packing, ideas…</span></div>
+      <textarea class="notes" id="notes-box" placeholder="Type anything here. It saves automatically."></textarea>
+    </section>
+  </main>
+  <footer id="footer"></footer>
+  <dialog id="editor"></dialog>
+
+  <script type="application/json" id="trip-data">
+{
+  "version": 1,
+  "savedAt": 0,
+  "meta": {
+    "eyebrow": "NYC · DC · BOSTON",
+    "title": "NYC Christmas Adventure",
+    "subtitle": "December 23, 2026 – January 5, 2027",
+    "timesNote": "All times local.",
+    "routeTitle": "Route overview · Subway, bus & walking",
+    "routeNote": "Add your sightseeing stops and transit legs here. For directions between individual places, use the map links or add your preferred route links.",
+    "footer": "Merry Christmas! 🎄"
+  },
+  "stops": [
+    { "id": "s1", "date": "DEC 23–24", "title": "Seattle → Newark", "detail": "Flight: 10:12 PM – 6:40 AM (+1)", "tag": "Arrival · EWR" },
+    { "id": "s2", "date": "DEC 24–27", "title": "New York City", "detail": "Hotel: Harmony Suites, Secaucus", "tag": "3 nights" },
+    { "id": "s3", "date": "DEC 28", "title": "New York City → Washington, DC", "detail": "Travel: 6:32 AM – 9:53 AM", "tag": "" },
+    { "id": "s4", "date": "DEC 29–30", "title": "Washington, DC → Boston", "detail": "Travel: 10:00 PM – 10:14 AM (+1)", "tag": "" },
+    { "id": "s5", "date": "DEC 30–31", "title": "Boston → New Jersey · Rental car", "detail": "Estimated drive: 4–5 hours; allow 5–6 hours.", "tag": "Compact SUV · confirmed rental" },
+    { "id": "s6", "date": "JAN 5", "title": "Newark → Seattle", "detail": "Flight: 9:00 AM – 12:17 PM", "tag": "" }
+  ],
+  "days": [
+    { "id": "d1", "label": "Dec 23–24 · Seattle → Newark", "items": [
+      { "id": "d1a", "time": "10:12 PM", "title": "Depart Seattle", "note": "Flight to Newark (EWR)." },
+      { "id": "d1b", "time": "6:40 AM (+1)", "title": "Arrive Newark (EWR)", "note": "" }
+    ]},
+    { "id": "d2", "label": "Dec 24–27 · New York City", "items": [
+      { "id": "d2a", "time": "Dec 24", "title": "Check in: Harmony Suites, Secaucus", "note": "3 nights." }
+    ]},
+    { "id": "d3", "label": "Dec 28 · NYC → Washington, DC", "items": [
+      { "id": "d3a", "time": "6:32 AM", "title": "Depart New York City", "note": "" },
+      { "id": "d3b", "time": "9:53 AM", "title": "Arrive Washington, DC", "note": "" }
+    ]},
+    { "id": "d4", "label": "Dec 29–30 · Washington, DC → Boston", "items": [
+      { "id": "d4a", "time": "10:00 PM", "title": "Depart Washington, DC", "note": "" },
+      { "id": "d4b", "time": "10:14 AM (+1)", "title": "Arrive Boston", "note": "" },
+      { "id": "d4c", "time": "Dec 30 · Noon", "title": "Pick up rental car (Enterprise)", "note": "Cambridge Central Square Station, 25 River St, Cambridge, MA 02139.\nCompact SUV · confirmed rental." }
+    ]},
+    { "id": "d5", "label": "Dec 31 · Boston → New Jersey", "items": [
+      { "id": "d5a", "time": "By 6:00 AM", "title": "Leave Cambridge (if driving Dec 31)", "note": "Estimated drive: 4–5 hours; allow 5–6 hours." },
+      { "id": "d5b", "time": "By noon", "title": "Return rental car", "note": "5124–28 Kennedy Blvd, West New York, NJ 07093." }
+    ]},
+    { "id": "d6", "label": "Jan 5 · Newark → Seattle", "items": [
+      { "id": "d6a", "time": "5:45–6:00 AM", "title": "Leave for EWR (if staying in Secaucus)", "note": "Drive is estimated at 20–35 minutes; allow extra time for traffic." },
+      { "id": "d6b", "time": "7:00 AM", "title": "Arrive at the airport", "note": "" },
+      { "id": "d6c", "time": "9:00 AM", "title": "Flight to Seattle", "note": "Arrives 12:17 PM." }
+    ]}
+  ],
+  "logistics": [
+    { "id": "l1", "label": "Rental car", "text": "Enterprise, Dec 30 at noon. Pick up at Cambridge Central Square Station, 25 River St, Cambridge, MA 02139. Return by noon on Dec 31 at 5124–28 Kennedy Blvd, West New York, NJ 07093." },
+    { "id": "l2", "label": "Driving suggestion", "text": "If driving on Dec 31, leave Cambridge by 6:00 AM and allow 5–6 hours." },
+    { "id": "l3", "label": "Jan 5 airport transfer", "text": "If staying in Secaucus, leave around 5:45–6:00 AM. The drive to EWR is estimated at 20–35 minutes; allow extra time for traffic. Aim to arrive by 7:00 AM for the 9:00 AM flight. Confirm the final hotel location. Rental car is returned Dec 31." }
+  ],
+  "links": [
+    { "id": "k1", "label": "Open Boston-to-New-Jersey driving directions ↗", "url": "https://www.google.com/maps/dir/Cambridge+Central+Square+Station,+25+River+St,+Cambridge,+MA/5124-28+Kennedy+Blvd,+West+New+York,+NJ+07093/" },
+    { "id": "k2", "label": "Open Secaucus-to-Newark Airport directions ↗", "url": "https://www.google.com/maps/dir/Secaucus,+NJ/Newark+Liberty+International+Airport/" }
+  ],
+  "cities": [
+    { "id": "c1", "name": "Seattle" },
+    { "id": "c2", "name": "New York" },
+    { "id": "c3", "name": "Washington, DC" },
+    { "id": "c4", "name": "Boston" },
+    { "id": "c5", "name": "New Jersey" },
+    { "id": "c6", "name": "Seattle" }
+  ],
+  "tasks": [
+    { "id": "t1", "text": "Confirm final hotel location", "done": false },
+    { "id": "t2", "text": "Save flight details and boarding passes", "done": false },
+    { "id": "t3", "text": "Confirm rental car pickup and return", "done": false },
+    { "id": "t4", "text": "Plan NYC sightseeing and restaurants", "done": false },
+    { "id": "t5", "text": "Plan Washington, DC sightseeing", "done": false },
+    { "id": "t6", "text": "Plan Boston sightseeing and restaurants", "done": false },
+    { "id": "t7", "text": "Confirm Dec 31 driving plan", "done": false },
+    { "id": "t8", "text": "Plan Jan 5 airport transfer", "done": false }
+  ],
+  "notes": ""
+}
+  </script>
+
+  <script>
+    // Captured before rendering so "Download page" can rebuild a clean copy with the current data embedded.
+    const TEMPLATE = document.documentElement.outerHTML;
+    const STORE_KEY = 'trip-planner-v1';
+    const DEFAULTS = JSON.parse(document.getElementById('trip-data').textContent);
+
+    const SCHEMAS = {
+      stops: { name: 'trip stop', fields: [['date', 'Date (e.g. DEC 24–27)', 'text', true], ['title', 'Title', 'text', true], ['detail', 'Details'], ['tag', 'Tag (optional)']] },
+      days: { name: 'day', fields: [['label', 'Tab label (e.g. Dec 26 · Museums)', 'text', true]] },
+      items: { name: 'plan item', fields: [['time', 'Time (e.g. 9:00 AM)'], ['title', 'Activity', 'text', true], ['note', 'Notes, address, confirmation #', 'textarea']] },
+      logistics: { name: 'logistics entry', fields: [['label', 'Label', 'text', true], ['text', 'Details', 'textarea']] },
+      links: { name: 'link', fields: [['label', 'Link text', 'text', true], ['url', 'URL (https://…)', 'url', true]] },
+      cities: { name: 'route place', fields: [['name', 'Place', 'text', true]] },
+      tasks: { name: 'checkpoint', fields: [['text', 'Checkpoint', 'text', true]] },
+      meta: { name: 'page labels', fields: [['eyebrow', 'Small heading'], ['title', 'Title', 'text', true], ['subtitle', 'Dates / subtitle'], ['timesNote', 'Trip details note'], ['routeTitle', 'Route section title'], ['routeNote', 'Route note', 'textarea'], ['footer', 'Footer']] }
+    };
+    const LISTS = ['stops', 'days', 'logistics', 'links', 'cities', 'tasks'];
+
+    const $ = (s) => document.querySelector(s);
+    const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+    const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
+    const safeUrl = (u) => { try { const x = new URL(u); return ['http:', 'https:'].includes(x.protocol) ? x.href : null; } catch { return null; } };
+
+    function normalize(raw) {
+      const d = structuredClone(DEFAULTS);
+      if (!raw || typeof raw !== 'object') return d;
+      d.savedAt = Number(raw.savedAt) || 0;
+      d.meta = { ...d.meta, ...(raw.meta || {}) };
+      for (const k of LISTS) if (Array.isArray(raw[k])) d[k] = raw[k].filter((x) => x && typeof x === 'object').map((x) => ({ ...x, id: x.id || uid() }));
+      d.days.forEach((day) => { day.items = Array.isArray(day.items) ? day.items.map((x) => ({ ...x, id: x.id || uid() })) : []; });
+      d.notes = typeof raw.notes === 'string' ? raw.notes : '';
+      return d;
+    }
+
+    function load() {
+      let stored = null;
+      try { stored = JSON.parse(localStorage.getItem(STORE_KEY)); } catch {}
+      // Prefer whichever is newer: browser-saved edits or the data built into this file.
+      return normalize(stored && (stored.savedAt || 0) >= (DEFAULTS.savedAt || 0) ? stored : DEFAULTS);
+    }
+
+    let data = load();
+    let activeDay = data.days[0]?.id;
+    let showRemainingOnly = false;
+
+    function save() {
+      data.savedAt = Date.now();
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify(data));
+        flash('Saved ✓');
+      } catch {
+        flash('Could not save in this browser. Use Export.');
+      }
+    }
+    let flashTimer;
+    function flash(msg) { const s = $('#status'); s.textContent = msg; clearTimeout(flashTimer); flashTimer = setTimeout(() => (s.textContent = ''), 2200); }
+    function commit() { save(); render(); }
+
+    const ctrl = (kind, id, day = '') =>
+      `<span class="ctrl edit-only">` +
+      ['edit:✎:Edit', 'up:↑:Move up', 'down:↓:Move down', 'del:✕:Delete'].map((s) => {
+        const [act, icon, label] = s.split(':');
+        return `<button class="${act}" data-act="${act}" data-kind="${kind}" data-id="${esc(id)}" data-day="${esc(day)}" aria-label="${label}" title="${label}">${icon}</button>`;
+      }).join('') + `</span>`;
+
+    function render() {
+      const m = data.meta;
+      document.title = m.title + (m.subtitle ? ' · ' + m.subtitle : '');
+      $('#eyebrow').textContent = m.eyebrow;
+      $('#page-title').textContent = m.title;
+      $('#subtitle').textContent = m.subtitle;
+      $('#times-note').textContent = m.timesNote;
+      $('#route-title').textContent = m.routeTitle;
+      $('#route-note').textContent = m.routeNote;
+      $('#footer').textContent = m.footer;
+
+      $('#stops').innerHTML = data.stops.map((s) => `
+        <article class="stop">
+          <div class="date">${esc(s.date)}</div>
+          <div><h3>${esc(s.title)}</h3>${s.detail ? `<p>${esc(s.detail)}</p>` : ''}${s.tag ? `<span class="tag">${esc(s.tag)}</span>` : ''}</div>
+          ${ctrl('stops', s.id)}
+        </article>`).join('') || '<p class="empty">No stops yet.</p>';
+
+      renderDays();
+
+      $('#logistics-list').innerHTML = data.logistics.map((l) => `
+        <div class="logistic"><p class="details"><strong>${esc(l.label)}:</strong> ${esc(l.text)}</p>${ctrl('logistics', l.id)}</div>`).join('');
+      $('#links-list').innerHTML = data.links.map((k) => {
+        const href = safeUrl(k.url);
+        const link = href ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(k.label)}</a>` : esc(k.label);
+        return `<div class="logistic"><p class="details">${link}</p>${ctrl('links', k.id)}</div>`;
+      }).join('');
+
+      $('#cities').innerHTML = data.cities.map((c, i) =>
+        `${i ? '<span class="arrow">→</span>' : ''}<span class="city">${esc(c.name)}${ctrl('cities', c.id)}</span>`).join('') || '<p class="empty">No places yet.</p>';
+
+      renderTasks();
+
+      const notes = $('#notes-box');
+      if (document.activeElement !== notes) notes.value = data.notes;
+    }
+
+    function renderDays() {
+      if (!data.days.some((d) => d.id === activeDay)) activeDay = data.days[0]?.id;
+      $('#day-tabs').innerHTML = data.days.map((d) =>
+        `<button class="tab${d.id === activeDay ? ' active' : ''}" role="tab" aria-selected="${d.id === activeDay}" data-tab="${esc(d.id)}">${esc(d.label)}</button>`).join('');
+      $('#day-panels').innerHTML = data.days.map((d) => `
+        <div class="day${d.id === activeDay ? ' active' : ''}" role="tabpanel">
+          <p class="day-title">${esc(d.label)}</p>
+          <div class="agenda">
+            ${d.items.map((it) => `
+              <div class="agenda-item">
+                <div class="agenda-time">${esc(it.time)}</div>
+                <div><h3>${esc(it.title)}</h3>${it.note ? `<p>${esc(it.note)}</p>` : ''}</div>
+                ${ctrl('items', it.id, d.id)}
+              </div>`).join('') || '<p class="empty">Nothing planned yet. Turn on “Edit page” to add plans.</p>'}
+          </div>
+          <div class="day-actions edit-only">
+            <button class="small primary" data-act="add" data-kind="items" data-day="${esc(d.id)}">+ Add plan item</button>
+            ${ctrl('days', d.id).replace('class="ctrl edit-only"', 'class="ctrl"')}
+          </div>
+        </div>`).join('') || '<p class="empty">No days yet. Turn on “Edit page” and add a day.</p>';
+    }
+
+    function renderTasks() {
+      $('#tasks').innerHTML = data.tasks.map((t) => `
+        <div class="check${t.done ? ' done' : ''}" ${showRemainingOnly && t.done ? 'hidden' : ''}>
+          <label><input type="checkbox" data-task="${esc(t.id)}" ${t.done ? 'checked' : ''}> <span>${esc(t.text)}</span></label>
+          ${ctrl('tasks', t.id)}
+        </div>`).join('') || '<p class="empty">No checkpoints yet.</p>';
+      const done = data.tasks.filter((t) => t.done).length, total = data.tasks.length;
+      $('#count').textContent = `${done} of ${total} completed`;
+      $('#fill').style.width = total ? `${(done / total) * 100}%` : '0';
+    }
+
+    function listFor(kind, dayId) {
+      if (kind === 'items') return data.days.find((d) => d.id === dayId)?.items;
+      return data[kind];
+    }
+
+    const dlg = $('#editor');
+    function openEditor(kind, item, onSave, onDelete) {
+      const schema = SCHEMAS[kind];
+      dlg.innerHTML = `
+        <form class="editor" novalidate>
+          <h2>${kind === 'meta' ? 'Edit' : item ? 'Edit' : 'Add'} ${esc(schema.name)}</h2>
+          ${schema.fields.map(([key, label, type, req]) => `
+            <label>${esc(label)}${req ? ' *' : ''}
+              ${type === 'textarea' ? `<textarea name="${key}" rows="4"></textarea>` : `<input name="${key}" type="${type === 'url' ? 'url' : 'text'}" autocomplete="off">`}
+            </label>`).join('')}
+          <p class="error" hidden></p>
+          <div class="dlg-actions">
+            ${onDelete ? '<button type="button" class="danger" data-dlg="delete">Delete</button>' : ''}
+            <span class="spacer"></span>
+            <button type="button" data-dlg="cancel">Cancel</button>
+            <button type="submit" class="primary">Save</button>
+          </div>
+        </form>`;
+      const form = dlg.querySelector('form');
+      schema.fields.forEach(([key]) => (form.elements[key].value = item?.[key] ?? ''));
+      form.onsubmit = (e) => {
+        e.preventDefault();
+        const vals = {};
+        for (const [key, label, type, req] of schema.fields) {
+          const v = form.elements[key].value.trim();
+          if (req && !v) return showError(form, `${label.replace(/\s*\(.*\)/, '')} is required.`);
+          if (type === 'url' && v && !safeUrl(v)) return showError(form, 'Enter a full link starting with https://');
+          vals[key] = v;
+        }
+        onSave(vals);
+        dlg.close();
+      };
+      dlg.querySelector('[data-dlg="cancel"]').onclick = () => dlg.close();
+      const del = dlg.querySelector('[data-dlg="delete"]');
+      if (del) del.onclick = () => { if (confirm('Delete this item?')) { onDelete(); dlg.close(); } };
+      dlg.showModal();
+      form.querySelector('input,textarea')?.focus();
+    }
+    function showError(form, msg) { const p = form.querySelector('.error'); p.textContent = msg; p.hidden = false; }
+
+    document.addEventListener('click', (e) => {
+      const tab = e.target.closest('[data-tab]');
+      if (tab) { activeDay = tab.dataset.tab; renderDays(); return; }
+
+      const btn = e.target.closest('[data-act]');
+      if (!btn) return;
+      const { act, kind, id, day } = btn.dataset;
+
+      if (act === 'edit-meta') return openEditor('meta', data.meta, (v) => { Object.assign(data.meta, v); commit(); });
+
+      if (act === 'add') {
+        return openEditor(kind, null, (v) => {
+          const item = { id: uid(), ...v };
+          if (kind === 'days') { item.items = []; activeDay = item.id; }
+          if (kind === 'tasks') item.done = false;
+          listFor(kind, day).push(item);
+          commit();
+        });
+      }
+
+      const list = listFor(kind, day);
+      if (!list) return;
+      const i = list.findIndex((x) => x.id === id);
+      if (i < 0) return;
+
+      if (act === 'edit') {
+        openEditor(kind, list[i], (v) => { Object.assign(list[i], v); commit(); }, () => { list.splice(i, 1); commit(); });
+      } else if (act === 'del') {
+        const what = kind === 'days' ? 'this day and all of its plans' : 'this item';
+        if (confirm(`Delete ${what}?`)) { list.splice(i, 1); commit(); }
+      } else if (act === 'up' || act === 'down') {
+        const j = act === 'up' ? i - 1 : i + 1;
+        if (j < 0 || j >= list.length) return;
+        [list[i], list[j]] = [list[j], list[i]];
+        commit();
+      }
+    });
+
+    $('#tasks').addEventListener('change', (e) => {
+      const t = data.tasks.find((x) => x.id === e.target.dataset.task);
+      if (!t) return;
+      t.done = e.target.checked;
+      save();
+      renderTasks();
+    });
+    $('#show-remaining').onclick = () => { showRemainingOnly = true; renderTasks(); };
+    $('#show-all').onclick = () => { showRemainingOnly = false; renderTasks(); };
+    $('#reset-checks').onclick = () => {
+      if (!confirm('Uncheck all checkpoints?')) return;
+      data.tasks.forEach((t) => (t.done = false));
+      showRemainingOnly = false;
+      commit();
+    };
+
+    $('#notes-box').addEventListener('input', (e) => { data.notes = e.target.value; save(); });
+
+    $('#toggle-edit').onclick = (e) => {
+      const on = document.body.classList.toggle('editing');
+      e.currentTarget.setAttribute('aria-pressed', on);
+      e.currentTarget.textContent = on ? '✓ Done editing' : '✎ Edit page';
+    };
+
+    function download(name, content, type) {
+      const url = URL.createObjectURL(new Blob([content], { type }));
+      const a = Object.assign(document.createElement('a'), { href: url, download: name });
+      document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+    const slug = () => (data.meta.title || 'trip').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'trip';
+
+    $('#export-json').onclick = () => download(`${slug()}.json`, JSON.stringify(data, null, 2), 'application/json');
+    $('#import-json').onclick = () => $('#import-file').click();
+    $('#import-file').onchange = async (e) => {
+      const file = e.target.files[0];
+      e.target.value = '';
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        if (!parsed || typeof parsed !== 'object' || !parsed.meta) throw new Error();
+        if (!confirm('Replace the current trip with the imported file?')) return;
+        data = normalize(parsed);
+        activeDay = data.days[0]?.id;
+        commit();
+      } catch {
+        alert('That file is not a valid trip export.');
+      }
+    };
+
+    $('#download-page').onclick = () => {
+      save();
+      const json = JSON.stringify(data, null, 2).replace(/</g, '\\u003c');
+      const html = '<!DOCTYPE html>\n' + TEMPLATE.replace(
+        /(<script type="application\/json" id="trip-data">)[\s\S]*?(<\/script>)/,
+        (_, open, close) => `${open}\n${json}\n  ${close}`
+      ).replace(/<body class="[^"]*">/, '<body>');
+      download(`${slug()}.html`, html, 'text/html');
+    };
+
+    $('#print-page').onclick = () => window.print();
+    $('#restore').onclick = () => {
+      if (!confirm('Discard all edits, checkmarks and notes, and restore the original itinerary?')) return;
+      data = normalize(DEFAULTS);
+      activeDay = data.days[0]?.id;
+      commit();
+    };
+
+    render();
+  </script>
+</body>
+</html>
