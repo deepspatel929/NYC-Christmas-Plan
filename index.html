@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102b2a">
-  <title>NYC Christmas Adventure · 2026</title>
+  <title>Christmas in New York · December 24–28, 2026</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
   <style>
     :root {
@@ -74,6 +74,10 @@
     .day-head h3 { font-size:22px; font-weight:500; margin:4px 0 0; }
     .day-filter { display:flex; gap:6px; flex-wrap:wrap; align-items:center; font:12px Arial,sans-serif; }
     .day-actions { display:flex; gap:6px; flex-wrap:wrap; margin-top:12px; }
+    .forecast { margin-bottom:18px; padding:12px 16px; background:var(--soft); border-left:3px solid var(--green); border-radius:0 10px 10px 0; }
+    .forecast p { margin:4px 0; }
+    .forecast a { display:inline-block; margin-top:4px; }
+    .agenda-item[hidden], .check[hidden] { display:none; }
 
     .logistic { display:grid; grid-template-columns:1fr auto; gap:10px; }
     .logistic p { margin:0 0 10px; white-space:pre-line; }
@@ -117,10 +121,11 @@
     @media (max-width:560px) {
       .stop { grid-template-columns:1fr auto; gap:4px 10px; }
       .stop .date { grid-column:1 / -1; }
-      .agenda-item { grid-template-columns:20px 1fr auto; }
+      .agenda-item { grid-template-columns:20px minmax(0, 1fr); gap:4px 10px; }
+      .agenda-item .ctrl { grid-column:2; }
       .agenda-time { grid-column:2 / -1; grid-row:1; }
       .agenda-item > input { grid-row:1 / span 2; }
-      .panel { padding:18px; }
+      .panel { padding:16px; scroll-margin-top:110px; }
     }
     @media print {
       .toolbar, nav.sections, .edit-only, .tabs, .actions, .edit-banner { display:none !important; }
@@ -206,54 +211,61 @@
   <script type="application/json" id="trip-data">
 {
   "version": 2,
-  "savedAt": 1797629291221,
+  "savedAt": 1797984475501,
   "meta": {
-    "eyebrow": "NYC · DC · BOSTON",
-    "title": "NYC Christmas Adventure",
-    "subtitle": "December 23, 2026 – January 5, 2027",
-    "timesNote": "All times local.",
-    "routeTitle": "Route overview · Subway, bus & walking",
-    "routeNote": "Add your sightseeing stops and transit legs here. For directions between individual places, use the map links or add your preferred route links.",
-    "footer": "Merry Christmas! 🎄"
+    "eyebrow": "New York City · First stretch",
+    "title": "Christmas in New York",
+    "subtitle": "December 23, 2026 – January 5, 2027 · NYC, Washington, DC & Boston",
+    "timesNote": "All times Eastern except Seattle departure. Forecasts are snapshots from the evening of Dec 22, 2026. Check the live links before heading out.",
+    "routeTitle": "December 23 – January 5 · Trip route",
+    "routeNote": "Dec 29, 10 PM: overnight train from DC to Boston, arriving Dec 30 at 10:14 AM. Boston and Cambridge: Harvard and MIT. Drive back to NYC early Dec 31. New York through Jan 4; depart Newark for Seattle Jan 5 at 9 AM.",
+    "footer": "Christmas in New York · 2026"
   },
   "stops": [
     {
-      "id": "s1",
+      "id": "stops1",
+      "date": "Dec 24–27",
+      "title": "10-choice Explorer Pass purchased",
+      "detail": "Plan for 4–5 visits now and 5–6 on return. Optional visits are interchangeable. Day plans include weather swaps, food stops and map links.",
+      "tag": "30 days from first use"
+    },
+    {
+      "id": "stops2",
       "date": "DEC 23–24",
       "title": "Seattle → Newark",
       "detail": "Flight: 10:12 PM – 6:40 AM (+1)",
       "tag": "Arrival · EWR"
     },
     {
-      "id": "s2",
+      "id": "stops3",
       "date": "DEC 24–27",
       "title": "New York City",
       "detail": "Hotel: Harmony Suites, Secaucus",
       "tag": "3 nights"
     },
     {
-      "id": "s3",
+      "id": "stops4",
       "date": "DEC 28",
       "title": "New York City → Washington, DC",
-      "detail": "Travel: 6:32 AM – 9:53 AM",
+      "detail": "Travel: 6:32 AM – 9:53 AM Reach Moynihan at 5:45 AM. Capitol Visitor Center at 12:15 PM; confirmed tour at 1 PM EST.",
       "tag": ""
     },
     {
-      "id": "s4",
+      "id": "stops5",
       "date": "DEC 29–30",
       "title": "Washington, DC → Boston",
       "detail": "Travel: 10:00 PM – 10:14 AM (+1)",
       "tag": ""
     },
     {
-      "id": "s5",
+      "id": "stops6",
       "date": "DEC 30–31",
       "title": "Boston → New Jersey · Rental car",
       "detail": "Estimated drive: 4–5 hours; allow 5–6 hours.",
       "tag": "Compact SUV · confirmed rental"
     },
     {
-      "id": "s6",
+      "id": "stops7",
       "date": "JAN 5",
       "title": "Newark → Seattle",
       "detail": "Flight: 9:00 AM – 12:17 PM",
@@ -263,7 +275,7 @@
   "days": [
     {
       "id": "d1",
-      "label": "Dec 23–24 · Seattle → Newark",
+      "label": "Dec 23 · Flight",
       "items": [
         {
           "id": "d1a",
@@ -292,10 +304,13 @@
       "subtitle": "Seattle → Newark"
     },
     {
-      "id": "d2",
-      "label": "Dec 24 · Christmas Eve",
-      "heading": "THURSDAY · DEC 24",
-      "subtitle": "Christmas Eve · Arrival & NYC",
+      "id": "dec24",
+      "label": "Dec 24 · Arrival",
+      "heading": "Thursday · December 24, 2026",
+      "subtitle": "Christmas Eve at Grand Central & Times Square",
+      "forecast": "65° / 38°F (18° / 3°C) · Rain 100%, possible thunderstorms and gusts of 45–50 mph · Dec 22 forecast",
+      "weatherUrl": "https://forecast.weather.gov/MapClick.php?lat=40.71&lon=-74.17",
+      "backup": "The strongest winds may coincide with landing. Check flight and transit alerts, avoid exposed waterfronts and keep the day flexible. If delayed, prioritize the indoor fair before 6 PM. Save Times Square for tomorrow if the storm persists.",
       "items": [
         {
           "id": "d24-1",
@@ -303,9 +318,9 @@
           "title": "Land at Newark (EWR)",
           "category": "Travel",
           "section": "01 · Arrival & rest",
-          "note": "Baggage and airport exit (30 min).",
+          "note": "Scheduled arrival 6:40 AM ET. Allow extra time for baggage and storm delays. All onward times are flexible.",
           "map": "Newark Liberty International Airport",
-          "link": "",
+          "link": "https://www.newarkairport.com/",
           "done": false
         },
         {
@@ -338,456 +353,739 @@
           "section": "01 · Arrival & rest",
           "note": "Bus 320 from Plaza Dr at Harmon Meadow Blvd (stop 21626) to Port Authority. Check holiday departures.",
           "map": "https://www.google.com/maps/dir/?api=1&origin=Plaza%20Dr%20%26%20Harmon%20Meadow%20Blvd%2C%20Secaucus%2C%20NJ&destination=Port%20Authority%20Bus%20Terminal%2C%20New%20York%2C%20NY&travelmode=transit",
-          "link": "https://www.njtransit.com",
+          "link": "https://www.njtransit.com/holiday-service-guide",
           "done": false
         },
         {
-          "id": "d24-4",
-          "time": "9:30–10:00 AM",
+          "id": "dec24-5",
+          "time": "9:30–11 AM",
+          "category": "Travel",
+          "section": "01 · Arrival & rest",
+          "title": "Arrival buffer",
+          "note": "If on time, move brunch and Grand Central earlier. Use the 7 from Times Sq–42 St to Grand Central–42 St.",
+          "map": "Port Authority Bus Terminal Manhattan",
+          "link": "https://www.mta.info/alerts",
+          "done": false
+        },
+        {
+          "id": "dec24-6",
+          "time": "11–11:45 AM",
+          "category": "Meal",
+          "section": "01 · Arrival & rest",
+          "title": "Bagels, pastries or coffee",
+          "note": "Pick the closest: Ess-a-Bagel for a classic bagel, Liberty Bagels for specialty cream cheese, Maman for pastries or Culture Espresso for a chocolate chip cookie.",
+          "map": "Ess-a-Bagel Midtown Manhattan",
+          "done": false
+        },
+        {
+          "id": "dec24-7",
+          "time": "Noon",
+          "category": "Must see",
+          "section": "02 · Christmas inside Grand Central",
           "title": "Grand Central Terminal",
+          "note": "At 12:15, look up at the celestial ceiling above the Main Concourse.",
+          "map": "Grand Central Terminal NYC",
+          "link": "https://grandcentralterminal.com/events/",
+          "done": false
+        },
+        {
+          "id": "dec24-8",
+          "time": "12:30 PM",
           "category": "Must see",
-          "section": "01 · Arrival & rest",
-          "note": "7 train: Times Sq–42 St → Grand Central–42 St. Main Concourse, celestial ceiling; optional train show and Chrysler Building exterior.",
-          "map": "Grand Central Terminal, New York, NY",
-          "link": "https://www.grandcentralterminal.com",
+          "section": "02 · Christmas inside Grand Central",
+          "title": "Grand Central Holiday Fair",
+          "note": "Vanderbilt Hall · Free entry. Final day, 10 AM–6 PM.",
+          "map": "Vanderbilt Hall Grand Central Terminal NYC",
+          "link": "https://grandcentralterminal.com/holiday-fair/",
           "done": false
         },
         {
-          "id": "d24-5",
-          "time": "10:00–10:40 AM",
-          "title": "Breakfast",
-          "category": "Meal",
-          "section": "01 · Arrival & rest",
-          "note": "Near Grand Central.",
-          "map": "",
-          "link": "",
-          "done": false
-        },
-        {
-          "id": "d24-6",
-          "time": "10:40–11:20 AM",
-          "title": "Subway · Grand Central–42 St to 14 St–Union Sq",
-          "category": "Travel",
-          "section": "01 · Arrival & rest",
-          "note": "Downtown 4/5/6 to 14 St–Union Sq; walk 10–15 min to Washington Square Park.",
-          "map": "https://www.google.com/maps/dir/?api=1&origin=Grand%20Central%20Terminal%2C%20New%20York%2C%20NY&destination=Washington%20Square%20Park%2C%20New%20York%2C%20NY&travelmode=transit",
-          "link": "https://new.mta.info",
-          "done": false
-        },
-        {
-          "id": "d24-7",
-          "time": "11:20 AM–12:00 PM",
-          "title": "Greenwich Village & Washington Square Park",
-          "category": "Must see",
-          "section": "02 · Holiday markets",
-          "note": "Village streets and Washington Square Arch.",
-          "map": "Washington Square Park, New York, NY",
-          "link": "",
-          "done": false
-        },
-        {
-          "id": "d24-8",
-          "time": "12:00–12:40 PM",
-          "title": "Union Square Holiday Market",
-          "category": "Must see",
-          "section": "02 · Holiday markets",
-          "note": "Final market day. Holiday hours may vary.",
-          "map": "Union Square Holiday Market, New York, NY",
-          "link": "https://www.urbanspacenyc.com",
-          "done": false
-        },
-        {
-          "id": "d24-9",
-          "time": "12:40–1:40 PM",
-          "title": "Macy’s Christmas Shopping & Herald Holiday Fair",
-          "category": "Must see",
-          "section": "02 · Holiday markets",
-          "note": "Walk Broadway or subway to 34 St–Herald Sq. Macy’s windows and holiday stalls; optional Flatiron, Madison Square Park and Greeley Square carousel ($10).",
-          "map": "Macy’s Herald Square, New York, NY",
-          "link": "https://www.macys.com",
-          "done": false
-        },
-        {
-          "id": "d24-10",
-          "time": "1:40–2:20 PM",
-          "title": "Lunch",
-          "category": "Meal",
-          "section": "02 · Holiday markets",
-          "note": "Near Herald Square.",
-          "map": "",
-          "link": "",
-          "done": false
-        },
-        {
-          "id": "d24-11",
-          "time": "2:20–2:45 PM",
-          "title": "Travel to Fifth Avenue",
-          "category": "Travel",
-          "section": "02 · Holiday markets",
-          "note": "Uptown N/R/W: 34 St–Herald Sq → 5 Av–59 St.",
-          "map": "https://www.google.com/maps/dir/?api=1&origin=34%20St%E2%80%93Herald%20Sq%20Station%2C%20New%20York%2C%20NY&destination=5%20Av/59%20St%20Station%2C%20New%20York%2C%20NY&travelmode=transit",
-          "link": "https://new.mta.info",
-          "done": false
-        },
-        {
-          "id": "d24-12",
-          "time": "2:45–3:15 PM",
-          "title": "Fifth Avenue Christmas windows & shopping",
-          "category": "Must see",
-          "section": "03 · Fifth Avenue & sunset",
-          "note": "Apple, Bergdorf Goodman, Tiffany, Louis Vuitton, Snowflake and Cartier windows.",
-          "map": "Fifth Avenue & 57th Street, New York, NY",
-          "link": "",
-          "done": false
-        },
-        {
-          "id": "d24-13",
-          "time": "3:15–3:30 PM",
-          "title": "St. Patrick’s Cathedral",
-          "category": "Must see",
-          "section": "03 · Fifth Avenue & sunset",
-          "note": "Exterior at 50th St; enter if access permits.",
-          "map": "St. Patrick’s Cathedral, New York, NY",
-          "link": "https://saintpatrickscathedral.org",
-          "done": false
-        },
-        {
-          "id": "d24-14",
-          "time": "3:30–4:50 PM",
-          "title": "Sunset · Pier 84",
+          "id": "dec24-9",
+          "time": "1:15 PM",
           "category": "Recommended",
-          "section": "03 · Fifth Avenue & sunset",
-          "note": "Free Hudson River sunset ~4:33 PM. Walk or crosstown bus; arrive by 4:15 PM.",
-          "map": "Pier 84, Hudson River Park, New York, NY",
-          "link": "https://hudsonriverpark.org",
+          "section": "02 · Christmas inside Grand Central",
+          "title": "Holiday Train Show",
+          "note": "Free miniature New York railway at the Transit Museum Gallery in the Shuttle Passage.",
+          "map": "New York Transit Museum Gallery Grand Central Terminal",
+          "link": "https://www.nytransitmuseum.org/visit/",
           "done": false
         },
         {
-          "id": "d24-15",
-          "time": "4:50–5:25 PM",
-          "title": "Return to Midtown",
-          "category": "Travel",
-          "section": "03 · Fifth Avenue & sunset",
-          "note": "Walk or crosstown bus to Theater District (25–35 min).",
-          "map": "https://www.google.com/maps/dir/?api=1&origin=Pier%2084%2C%20Hudson%20River%20Park%2C%20New%20York%2C%20NY&destination=Theater%20District%2C%20New%20York%2C%20NY&travelmode=transit",
-          "link": "https://new.mta.info",
+          "id": "dec24-10",
+          "time": "1:45 PM",
+          "category": "Recommended",
+          "section": "02 · Christmas inside Grand Central",
+          "title": "Whispering Gallery",
+          "note": "Try the diagonal corners of the tiled arch outside the Oyster Bar.",
+          "map": "Whispering Gallery Grand Central Terminal",
           "done": false
         },
         {
-          "id": "d24-16",
-          "time": "5:25–6:15 PM",
-          "title": "Dinner",
+          "id": "dec24-11",
+          "time": "2 PM",
           "category": "Meal",
-          "section": "04 · Christmas lights",
-          "note": "Near Rockefeller Center or Radio City.",
-          "map": "",
-          "link": "",
+          "section": "02 · Christmas inside Grand Central",
+          "title": "Lunch & banana pudding",
+          "note": "Dining Concourse or Grand Central Market, then Magnolia Bakery, hot chocolate or coffee.",
+          "map": "Grand Central Terminal Dining Concourse",
           "done": false
         },
         {
-          "id": "d24-17",
-          "time": "6:15–7:30 PM",
-          "title": "Rockefeller Center & Saks Fifth Avenue light show",
-          "category": "Must see",
-          "section": "04 · Christmas lights",
-          "note": "Saks lights, Rockefeller tree, angels and rink. Optional Lotte Palace tree; confirm access and show schedule.",
-          "map": "Rockefeller Center Christmas Tree, New York, NY",
-          "link": "https://www.rockefellercenter.com",
+          "id": "dec24-12",
+          "time": "3–4:30 PM",
+          "category": "Recommended",
+          "section": "02 · Christmas inside Grand Central",
+          "title": "Indoor rest break",
+          "note": "Stay in Midtown for the 5 PM option. If heading back to Secaucus for check-in and a nap, allow an hour each way and shift or skip the evening outing. Check late check-in with the hotel.",
+          "link": "https://forecast.weather.gov/MapClick.php?zoneid=NYZ072",
           "done": false
         },
         {
-          "id": "d24-18",
-          "time": "7:30–8:10 PM",
-          "title": "Radio City Music Hall & Sixth Avenue decorations",
-          "category": "Must see",
-          "section": "04 · Christmas lights",
-          "note": "Radio City exterior, giant red ornaments and Sixth Avenue lights.",
-          "map": "Radio City Music Hall, New York, NY",
-          "link": "",
-          "done": false
-        },
-        {
-          "id": "d24-19",
-          "time": "8:10–8:50 PM",
-          "title": "Times Square",
-          "category": "Must see",
-          "section": "04 · Christmas lights",
-          "note": "Nighttime billboards and photos.",
-          "map": "Times Square, New York, NY",
-          "link": "",
-          "done": false
-        },
-        {
-          "id": "d24-20",
-          "time": "8:50–10:05 PM",
-          "title": "Bus 320 · Port Authority to Harmony Suites",
-          "category": "Travel",
-          "section": "04 · Christmas lights",
-          "note": "Bus 320 from Port Authority to Harmon Meadow; confirm holiday gate and departure.",
-          "map": "https://www.google.com/maps/dir/?api=1&origin=Port%20Authority%20Bus%20Terminal%2C%20New%20York%2C%20NY&destination=Harmony%20Suites%2C%20455%20Plaza%20Drive%2C%20Secaucus%2C%20NJ&travelmode=transit",
-          "link": "https://www.njtransit.com",
-          "done": false
-        }
-      ]
-    },
-    {
-      "id": "d25",
-      "label": "Dec 25 · Christmas Day",
-      "heading": "FRIDAY · DEC 25",
-      "subtitle": "Christmas Day",
-      "items": [
-        {
-          "id": "d25-21",
-          "time": "7:45–8:45 AM",
-          "title": "Bus to Manhattan",
-          "category": "Travel",
-          "section": "01 · Roosevelt Island",
-          "note": "Bus 320: Plaza Dr at Harmon Meadow Blvd → Port Authority.",
-          "map": "https://www.google.com/maps/dir/?api=1&origin=Plaza%20Dr%20%26%20Harmon%20Meadow%20Blvd%2C%20Secaucus%2C%20NJ&destination=Port%20Authority%20Bus%20Terminal%2C%20New%20York%2C%20NY&travelmode=transit",
-          "link": "https://www.njtransit.com",
-          "done": false
-        },
-        {
-          "id": "d25-22",
-          "time": "8:45–9:15 AM",
-          "title": "Breakfast",
-          "category": "Meal",
-          "section": "01 · Roosevelt Island",
-          "note": "Midtown Manhattan.",
-          "map": "Midtown Manhattan, New York, NY",
-          "link": "",
-          "done": false
-        },
-        {
-          "id": "d25-23",
-          "time": "9:15–9:45 AM",
-          "title": "Subway to Roosevelt Island Tram",
-          "category": "Travel",
-          "section": "01 · Roosevelt Island",
-          "note": "Uptown E: 42 St–Port Authority → Lexington Av/53 St; walk to 2nd Ave & E 60th St.",
-          "map": "https://www.google.com/maps/dir/?api=1&origin=Port%20Authority%20Bus%20Terminal%2C%20New%20York%2C%20NY&destination=Roosevelt%20Island%20Tramway%2C%202nd%20Ave%20%26%20E%2060th%20St%2C%20New%20York%2C%20NY&travelmode=transit",
-          "link": "https://new.mta.info",
-          "done": false
-        },
-        {
-          "id": "d25-24",
-          "time": "9:45–11:45 AM",
-          "title": "Roosevelt Island Tram & waterfront",
-          "category": "Must see",
-          "section": "01 · Roosevelt Island",
-          "note": "Round-trip tram, waterfront, Southpoint Park and skyline photos.",
-          "map": "Roosevelt Island Tramway, New York, NY",
-          "link": "https://rioc.ny.gov",
-          "done": false
-        },
-        {
-          "id": "d25-25",
-          "time": "11:45 AM–12:35 PM",
-          "title": "Subway to Financial District",
-          "category": "Travel",
-          "section": "01 · Roosevelt Island",
-          "note": "Downtown 4/5: Lexington Av/59 St → Bowling Green.",
-          "map": "https://www.google.com/maps/dir/?api=1&origin=Lexington%20Av/59%20St%20Station%2C%20New%20York%2C%20NY&destination=Bowling%20Green%20Station%2C%20New%20York%2C%20NY&travelmode=transit",
-          "link": "https://new.mta.info",
-          "done": false
-        },
-        {
-          "id": "d25-26",
-          "time": "12:35–1:00 PM",
-          "title": "Charging Bull & Wall Street Christmas tree",
-          "category": "Must see",
-          "section": "02 · Financial District",
-          "note": "Charging Bull, NYSE Christmas tree and Federal Hall exterior.",
-          "map": "Charging Bull, New York, NY",
-          "link": "https://www.nps.gov/feha/",
-          "done": false
-        },
-        {
-          "id": "d25-27",
-          "time": "1:00–1:40 PM",
-          "title": "Lunch",
-          "category": "Meal",
-          "section": "02 · Financial District",
-          "note": "Financial District; confirm holiday hours.",
-          "map": "Financial District, New York, NY",
-          "link": "",
-          "done": false
-        },
-        {
-          "id": "d25-28",
-          "time": "1:40–2:20 PM",
-          "title": "Oculus & 9/11 Memorial plaza",
-          "category": "Must see",
-          "section": "02 · Financial District",
-          "note": "Oculus and outdoor memorial pools. Free; no ticket required.",
-          "map": "9/11 Memorial, New York, NY",
-          "link": "https://www.911memorial.org",
-          "done": false
-        },
-        {
-          "id": "d25-29",
-          "time": "2:20–3:00 PM",
-          "title": "South Street Seaport & Pier 17",
-          "category": "Must see",
-          "section": "02 · Financial District",
-          "note": "Fulton Street, holiday tree, historic streets and Pier 17 waterfront.",
-          "map": "Pier 17, South Street Seaport, New York, NY",
-          "link": "https://www.theseaport.nyc",
-          "done": false
-        },
-        {
-          "id": "d25-30",
-          "time": "Christmas Day · conditional",
-          "title": "Santa’s Winter Wonderland · Pier 15",
+          "id": "dec24-13",
+          "time": "5–6:45 PM",
           "category": "Optional",
-          "section": "03 · Brooklyn & sunset",
-          "note": "45–60 min; tickets advertised from $15. Friday opens 4 PM; only visit if an earlier holiday slot is available, otherwise Dec 26. Not booked.",
-          "map": "Pier 15, South Street, New York, NY",
-          "link": "",
+          "section": "03 · Theater District",
+          "title": "Madame Tussauds + Jumanji 4D",
+          "note": "Explorer #1 · Indoor option, open 10 AM–9 PM. Allow 90–120 minutes. If too tired, keep this choice for another day.",
+          "map": "Madame Tussauds New York",
+          "link": "https://gocity.com/en/new-york/attractions/madame-tussauds-new-york",
           "done": false
         },
         {
-          "id": "d25-31",
-          "time": "3:00–3:50 PM",
-          "title": "Walk across Brooklyn Bridge",
-          "category": "Must see",
-          "section": "03 · Brooklyn & sunset",
-          "note": "Walk from Manhattan to Brooklyn; allow for crowds.",
-          "map": "Brooklyn Bridge, New York, NY",
-          "link": "",
+          "id": "dec24-14",
+          "time": "6:45–7:15 PM",
+          "category": "Optional",
+          "section": "03 · Theater District",
+          "title": "Times Square",
+          "note": "Free. See the billboards and red steps only if conditions improve.",
+          "map": "Times Square red steps Manhattan",
           "done": false
         },
         {
-          "id": "d25-32",
-          "time": "3:50–4:15 PM",
-          "title": "DUMBO",
-          "category": "Must see",
-          "section": "03 · Brooklyn & sunset",
-          "note": "Washington St & Water St: Manhattan Bridge photo spot.",
-          "map": "Washington St & Water St, Brooklyn, NY",
-          "link": "",
-          "done": false
-        },
-        {
-          "id": "d25-33",
-          "time": "4:15–5:15 PM",
-          "title": "Sunset · Pebble Beach & Brooklyn Bridge Park",
-          "category": "Must see",
-          "section": "04 · Christmas lights",
-          "note": "Sunset ~4:34 PM; skyline photos and Jane’s Carousel exterior.",
-          "map": "Pebble Beach, Brooklyn Bridge Park, Brooklyn, NY",
-          "link": "https://www.brooklynbridgepark.org",
-          "done": false
-        },
-        {
-          "id": "d25-34",
-          "time": "5:15–6:30 PM",
-          "title": "Travel to Dyker Heights",
-          "category": "Travel",
-          "section": "04 · Christmas lights",
-          "note": "Walk to Jay St–MetroTech; Bay Ridge-bound R to 86 St, then walk to 11th Ave.",
-          "map": "https://www.google.com/maps/dir/?api=1&origin=Brooklyn%20Bridge%20Park%2C%20Brooklyn%2C%20NY&destination=84th%20St%20%26%2011th%20Ave%2C%20Brooklyn%2C%20NY&travelmode=transit",
-          "link": "https://new.mta.info",
-          "done": false
-        },
-        {
-          "id": "d25-35",
-          "time": "6:30–8:15 PM",
-          "title": "Dyker Heights Christmas lights",
-          "category": "Must see",
-          "section": "04 · Christmas lights",
-          "note": "83rd–86th Streets, 11th–13th Avenues. Free outdoor lights.",
-          "map": "Dyker Heights Christmas Lights, Brooklyn, NY",
-          "link": "",
-          "done": false
-        },
-        {
-          "id": "d25-36",
-          "time": "8:15–9:15 PM",
-          "title": "Dinner",
+          "id": "dec24-15",
+          "time": "7:30–8:45 PM",
           "category": "Meal",
-          "section": "04 · Christmas lights",
-          "note": "Dyker Heights or Bay Ridge; confirm holiday hours.",
-          "map": "Bay Ridge, Brooklyn, NY",
-          "link": "",
+          "section": "03 · Theater District",
+          "title": "Christmas Eve dinner",
+          "note": "First pick: Spice Symphony, 317 W 46th St, for Indian and Indo-Chinese. Alternatives: Indian Accent, Lillie’s Victorian Establishment or Papillon Bistro. Confirm holiday hours and seating.",
+          "map": "Spice Symphony 317 W 46th St NYC",
+          "link": "https://spicesymphony.com/page/locations-",
           "done": false
         },
         {
-          "id": "d25-37",
-          "time": "9:15–11:15 PM",
-          "title": "Ride to stay",
+          "id": "dec24-16",
+          "time": "8:50–10:05 PM",
           "category": "Travel",
-          "section": "04 · Christmas lights",
-          "note": "R from 86 St to Times Sq–42 St; bus 320 from Port Authority to Harmony Suites.",
-          "map": "https://www.google.com/maps/dir/?api=1&origin=86%20St%20Station%20%28R%29%2C%20Brooklyn%2C%20NY&destination=Harmony%20Suites%2C%20455%20Plaza%20Drive%2C%20Secaucus%2C%20NJ&travelmode=transit",
-          "link": "https://www.njtransit.com",
+          "section": "03 · Theater District",
+          "title": "Bus 320 to Harmony Suites",
+          "note": "Port Authority → Harmon Meadow. Check the holiday gate and departure.",
+          "map": "https://www.google.com/maps/dir/?api=1&origin=Port%20Authority%20Bus%20Terminal%2C%20New%20York%2C%20NY&destination=Harmony%20Suites%2C%20455%20Plaza%20Drive%2C%20Secaucus%2C%20NJ&travelmode=transit",
+          "link": "https://www.njtransit.com/holiday-service-guide",
           "done": false
         }
       ]
     },
     {
-      "id": "d26",
-      "label": "Dec 26 · Bryant Park",
-      "heading": "SATURDAY · DEC 26",
-      "subtitle": "December 26",
+      "id": "dec25",
+      "label": "Dec 25 · Christmas",
+      "heading": "Friday · December 25, 2026",
+      "subtitle": "Rockefeller Center, Bryant Park & Empire State sunset",
+      "forecast": "42° / 33°F (6° / 1°C) · 30% chance of morning rain, then mostly sunny · Dec 22 forecast",
+      "weatherUrl": "https://forecast.weather.gov/MapClick.php?zoneid=NYZ072",
+      "backup": "If wet, start with breakfast and the optional Radio City tour, then do the outdoor stops after lunch. If clouds hide the skyline, change the deck reservation in time and choose indoor dining, shopping or Madame Tussauds if unused.",
       "items": [
         {
-          "id": "d26-38",
-          "time": "7:30–8:30 AM",
-          "title": "Bus to Manhattan",
+          "id": "dec25-1",
+          "time": "Before 8 AM",
           "category": "Travel",
-          "section": "",
-          "note": "Bus 320: Plaza Dr at Harmon Meadow Blvd → Port Authority.",
+          "section": "01 · Midtown Christmas morning",
+          "title": "Bus 320 to Port Authority",
+          "note": "Allow about an hour from Plaza Dr at Harmon Meadow Blvd. Check Christmas service; take a later breakfast if needed.",
           "map": "https://www.google.com/maps/dir/?api=1&origin=Plaza%20Dr%20%26%20Harmon%20Meadow%20Blvd%2C%20Secaucus%2C%20NJ&destination=Port%20Authority%20Bus%20Terminal%2C%20New%20York%2C%20NY&travelmode=transit",
-          "link": "https://www.njtransit.com",
+          "link": "https://www.njtransit.com/holiday-service-guide",
           "done": false
         },
         {
-          "id": "d26-39",
-          "time": "8:30–9:00 AM",
-          "title": "Breakfast",
+          "id": "dec25-2",
+          "time": "8 AM",
           "category": "Meal",
-          "section": "",
-          "note": "Near Bryant Park.",
-          "map": "Bryant Park, New York, NY",
-          "link": "",
+          "section": "01 · Midtown Christmas morning",
+          "title": "Breakfast & coffee",
+          "note": "Choose a nearby café with confirmed Christmas hours.",
           "done": false
         },
         {
-          "id": "d26-40",
-          "time": "9:00–10:20 AM",
-          "title": "Ice skating · Bryant Park",
+          "id": "dec25-3",
+          "time": "9–9:45 AM",
           "category": "Must see",
-          "section": "",
-          "note": "Target 9:30 AM; 50 min on ice, arrive 30 min early. Rentals from $29; exact price unconfirmed. Not booked.",
-          "map": "The Rink at Bryant Park, New York, NY",
-          "link": "https://bryantpark.org",
+          "section": "01 · Midtown Christmas morning",
+          "title": "Rockefeller Center Christmas Tree",
+          "note": "Public viewing is free. The tree is lit for 24 hours today. See the Channel Gardens angels and watch the skaters at 9:30.",
+          "map": "Rockefeller Center Christmas Tree NYC",
+          "link": "https://www.rockefellercenter.com/christmas-tree/",
           "done": false
         },
         {
-          "id": "d26-41",
-          "time": "10:20–11:15 AM",
+          "id": "dec25-4",
+          "time": "9:45 AM",
+          "category": "Must see",
+          "section": "01 · Midtown Christmas morning",
+          "title": "Radio City marquee & Sixth Avenue ornaments",
+          "note": "Free exterior photos. Look across the avenue for the giant red ornaments at 1251 Sixth Avenue.",
+          "map": "Radio City Music Hall NYC",
+          "done": false
+        },
+        {
+          "id": "dec25-5",
+          "time": "10–11:15 AM",
+          "category": "Optional",
+          "section": "01 · Midtown Christmas morning",
+          "title": "Radio City Music Hall backstage tour",
+          "note": "Explorer #2 only if desired. Confirm holiday operation; first come, first served, about 60 minutes. Executive Entrance on 50th between Fifth and Sixth. Not the Rockettes performance.",
+          "map": "Radio City Music Hall NYC",
+          "link": "https://gocity.com/en/new-york/attractions/radio-city-music-hall-tour-experience",
+          "done": false
+        },
+        {
+          "id": "dec25-6",
+          "time": "11:30 AM",
+          "category": "Must see",
+          "section": "01 · Midtown Christmas morning",
+          "title": "St. Patrick’s Cathedral",
+          "note": "Free general visit. Respect Christmas services; see the exterior if sightseeing access is restricted.",
+          "map": "St Patricks Cathedral Fifth Avenue NYC",
+          "link": "https://saintpatrickscathedral.org/2026-christmas-schedule",
+          "done": false
+        },
+        {
+          "id": "dec25-7",
+          "time": "Noon",
+          "category": "Recommended",
+          "section": "01 · Midtown Christmas morning",
+          "title": "Fifth Avenue Christmas walk",
+          "note": "Start with Saks and the Lotte New York Palace courtyard tree if accessible. Save Cartier, Tiffany & Co., The Plaza and the Central Park entrance for evening if short on time.",
+          "map": "Saks Fifth Avenue NYC",
+          "done": false
+        },
+        {
+          "id": "dec25-8",
+          "time": "12:30–1:30 PM",
+          "category": "Meal",
+          "section": "02 · Holiday shops & sunset",
+          "title": "Christmas lunch",
+          "note": "Confirm seating before heading out. Lillie’s or Indian Accent for Midtown, Oscar Wilde farther south, Tavern on the Green if prioritizing Central Park, or eat at the market.",
+          "map": "Bryant Park Manhattan",
+          "done": false
+        },
+        {
+          "id": "dec25-9",
+          "time": "1:30–2:45 PM",
+          "category": "Must see",
+          "section": "02 · Holiday shops & sunset",
           "title": "Bryant Park Winter Village",
+          "note": "Christmas Day Holiday Shops: noon–5 PM. Free entry. Finish with hot chocolate and holiday snacks.",
+          "map": "Bryant Park Winter Village NYC",
+          "link": "https://bryantpark.org/activities/holiday-shops",
+          "done": false
+        },
+        {
+          "id": "dec25-10",
+          "time": "3 PM",
+          "category": "Recommended",
+          "section": "02 · Holiday shops & sunset",
+          "title": "Macy’s holiday windows",
+          "note": "Herald Square. Leave by 3:30 for the Empire State Building.",
+          "map": "Macys Herald Square NYC",
+          "done": false
+        },
+        {
+          "id": "dec25-11",
+          "time": "3:45–5:30 PM",
           "category": "Must see",
-          "section": "",
-          "note": "Holiday shops and decorations; Saturday opening 10 AM.",
-          "map": "Bryant Park Winter Village, New York, NY",
-          "link": "https://bryantpark.org",
+          "section": "02 · Holiday shops & sunset",
+          "title": "Empire State Building · 86th floor",
+          "note": "Explorer #3 · Reserve in Go City. Aim for daylight, sunset around 4:33 PM and the first city lights. Sunset entry included when booked and visited by Jan 3. If choosing the Rockettes instead, move this to Jan 2 or 3.",
+          "map": "Empire State Building 20 W 34th St NYC",
+          "link": "https://gocity.com/en/new-york/attractions/empire-state-building",
+          "done": false
+        },
+        {
+          "id": "dec25-12",
+          "time": "5:30–6 PM",
+          "category": "Must see",
+          "section": "03 · Christmas lights",
+          "title": "Madison Square Garden",
+          "note": "Free exterior stop near Penn Station, no arena tour.",
+          "map": "Madison Square Garden NYC",
+          "done": false
+        },
+        {
+          "id": "dec25-13",
+          "time": "6–7 PM",
+          "category": "Meal",
+          "section": "03 · Christmas lights",
+          "title": "Dinner in Midtown or Koreatown",
+          "note": "Confirm holiday service and allow time for crowds.",
+          "map": "Koreatown W 32nd St Manhattan",
+          "done": false
+        },
+        {
+          "id": "dec25-14",
+          "time": "7:15 PM",
+          "category": "Must see",
+          "section": "03 · Christmas lights",
+          "title": "Times Square at night",
+          "note": "Billboards and nighttime photos.",
+          "map": "Times Square Manhattan",
+          "done": false
+        },
+        {
+          "id": "dec25-15",
+          "time": "8 PM",
+          "category": "Must see",
+          "section": "03 · Christmas lights",
+          "title": "Rockefeller Center after dark",
+          "note": "See the illuminated tree from the public plaza.",
+          "map": "Rockefeller Center Christmas Tree NYC",
+          "link": "https://www.rockefellercenter.com/christmas-tree/",
+          "done": false
+        },
+        {
+          "id": "dec25-16",
+          "time": "8:30 PM",
+          "category": "Recommended",
+          "section": "03 · Christmas lights",
+          "title": "Fifth Avenue lights",
+          "note": "Walk north via Saks, Cartier and Tiffany toward The Plaza and Central Park South. Save the full park walk for January.",
+          "map": "The Plaza Hotel Manhattan",
+          "done": false
+        },
+        {
+          "id": "dec25-17",
+          "time": "9:30 PM",
+          "category": "Meal",
+          "section": "03 · Christmas lights",
+          "title": "Dessert and return",
+          "note": "Head to Port Authority for bus 320 to Harmony Suites. Confirm holiday departures.",
+          "map": "https://www.google.com/maps/dir/?api=1&origin=Port%20Authority%20Bus%20Terminal%2C%20New%20York%2C%20NY&destination=Harmony%20Suites%2C%20455%20Plaza%20Drive%2C%20Secaucus%2C%20NJ&travelmode=transit",
+          "link": "https://www.njtransit.com/holiday-service-guide",
           "done": false
         }
       ]
     },
     {
-      "id": "d27",
-      "label": "Dec 27 · New York City",
-      "heading": "SUNDAY · DEC 27",
-      "subtitle": "December 27",
-      "items": []
+      "id": "dec26",
+      "label": "Dec 26 · Brooklyn",
+      "heading": "Saturday · December 26, 2026",
+      "subtitle": "Edge, Vessel, Brooklyn Bridge & Dyker Heights",
+      "forecast": "48° / 40°F (9° / 4°C) · Sunny, low rain risk · Dec 22 forecast",
+      "weatherUrl": "https://forecast.weather.gov/MapClick.php?zoneid=NYZ075",
+      "backup": "Best outdoor day. If visibility drops, reschedule Edge and Vessel; try Natural History and indoor Hudson Yards shopping. In Brooklyn, use the Transit Museum or DeKalb Market Hall. If rain persists, switch the lights to a dry night and consider World Spa or Bathhouse Williamsburg (separate admission).",
+      "items": [
+        {
+          "id": "dec26-1",
+          "time": "Before breakfast",
+          "category": "Travel",
+          "section": "01 · Hudson Yards",
+          "title": "Bus 320 to Manhattan",
+          "note": "Allow about an hour from Secaucus. Check weekend service, then take the 7 from Times Square to 34 St–Hudson Yards.",
+          "map": "https://www.google.com/maps/dir/?api=1&origin=Plaza%20Dr%20%26%20Harmon%20Meadow%20Blvd%2C%20Secaucus%2C%20NJ&destination=Port%20Authority%20Bus%20Terminal%2C%20New%20York%2C%20NY&travelmode=transit",
+          "link": "https://www.njtransit.com/holiday-service-guide",
+          "done": false
+        },
+        {
+          "id": "dec26-2",
+          "time": "7:30 AM",
+          "category": "Meal",
+          "section": "01 · Hudson Yards",
+          "title": "Breakfast",
+          "note": "Eat before heading west.",
+          "done": false
+        },
+        {
+          "id": "dec26-3",
+          "time": "8:30 AM",
+          "category": "Travel",
+          "section": "01 · Hudson Yards",
+          "title": "Reach Hudson Yards",
+          "note": "Check Manhattan visibility. Edge entrance: Level 4 of The Shops & Restaurants.",
+          "map": "30 Hudson Yards NYC",
+          "link": "https://forecast.weather.gov/MapClick.php?zoneid=NYZ072",
+          "done": false
+        },
+        {
+          "id": "dec26-4",
+          "time": "9–10:30 AM",
+          "category": "Must see",
+          "section": "01 · Hudson Yards",
+          "title": "Edge Immersive Observation Deck",
+          "note": "Explorer #4 · Reserve 9 AM. Holiday hours 7 AM–11 PM. See the outdoor deck, glass floor, angled walls, Hudson River and Empire State Building.",
+          "map": "30 Hudson Yards NYC",
+          "link": "https://gocity.com/en/new-york/attractions/edge",
+          "done": false
+        },
+        {
+          "id": "dec26-5",
+          "time": "10:30 AM",
+          "category": "Meal",
+          "section": "01 · Hudson Yards",
+          "title": "Hudson Yards coffee & decorations",
+          "note": "Save the High Line and evening illuminations for the return.",
+          "map": "The Shops at Hudson Yards NYC",
+          "done": false
+        },
+        {
+          "id": "dec26-6",
+          "time": "11–11:40 AM",
+          "category": "Must see",
+          "section": "01 · Hudson Yards",
+          "title": "Vessel",
+          "note": "Buy a separate timed ticket, approximately $15–20. Do not scan the Explorer Pass. Allow 30–45 minutes for the walkways and photos.",
+          "map": "Vessel Hudson Yards NYC",
+          "link": "https://www.vesselnyc.com/",
+          "done": false
+        },
+        {
+          "id": "dec26-7",
+          "time": "11:45 AM",
+          "category": "Travel",
+          "section": "01 · Hudson Yards",
+          "title": "Subway to City Hall Park",
+          "note": "Allow 45 minutes. Check weekend changes before leaving.",
+          "map": "City Hall Park Manhattan",
+          "link": "https://www.mta.info/alerts",
+          "done": false
+        },
+        {
+          "id": "dec26-8",
+          "time": "12:30 PM",
+          "category": "Recommended",
+          "section": "02 · Brooklyn on foot",
+          "title": "City Hall Park",
+          "note": "Find the pedestrian entrance on the Manhattan side.",
+          "map": "City Hall Park Manhattan",
+          "done": false
+        },
+        {
+          "id": "dec26-9",
+          "time": "12:40–1:30 PM",
+          "category": "Must see",
+          "section": "02 · Brooklyn on foot",
+          "title": "Walk the Brooklyn Bridge",
+          "note": "Free, self-guided toward Brooklyn. Look back at Manhattan from the stone towers.",
+          "map": "Brooklyn Bridge Pedestrian Walkway NYC",
+          "done": false
+        },
+        {
+          "id": "dec26-10",
+          "time": "1:30–2:30 PM",
+          "category": "Meal",
+          "section": "02 · Brooklyn on foot",
+          "title": "Brooklyn pizza",
+          "note": "Juliana’s, 19 Old Fulton St. Walk-ins only; lunch orders stop at 3:15. For a long line, try Grimaldi’s or Time Out Market. Bakery and coffee options: L’Appartement 4F or Brooklyn Roasting Company.",
+          "map": "Julianas Pizza Brooklyn",
+          "link": "https://www.julianaspizza.com/plan-your-visit",
+          "done": false
+        },
+        {
+          "id": "dec26-11",
+          "time": "2:30–2:50 PM",
+          "category": "Must see",
+          "section": "02 · Brooklyn on foot",
+          "title": "DUMBO · Washington & Water Streets",
+          "note": "Frame the Manhattan Bridge between the buildings. Explore independently, no pass needed.",
+          "map": "Washington Street and Water Street Brooklyn NY",
+          "done": false
+        },
+        {
+          "id": "dec26-12",
+          "time": "3 PM",
+          "category": "Recommended",
+          "section": "02 · Brooklyn on foot",
+          "title": "Pebble Beach",
+          "note": "Lower Manhattan and Brooklyn Bridge skyline photos.",
+          "map": "Pebble Beach Brooklyn Bridge Park",
+          "done": false
+        },
+        {
+          "id": "dec26-13",
+          "time": "3:20 PM",
+          "category": "Recommended",
+          "section": "02 · Brooklyn on foot",
+          "title": "Jane’s Carousel",
+          "note": "Photograph the glass pavilion from outside.",
+          "map": "Janes Carousel Brooklyn",
+          "done": false
+        },
+        {
+          "id": "dec26-14",
+          "time": "3:30 PM",
+          "category": "Must see",
+          "section": "02 · Brooklyn on foot",
+          "title": "Brooklyn Bridge Park",
+          "note": "Waterfront views. Add Brooklyn Heights Promenade only if ahead of schedule.",
+          "map": "Brooklyn Bridge Park Pier 1",
+          "done": false
+        },
+        {
+          "id": "dec26-15",
+          "time": "3:50–5:15 PM",
+          "category": "Travel",
+          "section": "03 · Dyker Heights after dark",
+          "title": "Subway to Dyker Heights",
+          "note": "Walk to Court St or Jay St–MetroTech. Take the Bay Ridge-bound R to 86 St, then walk 20–25 minutes east. Check service changes.",
+          "map": "86 St R station Bay Ridge Brooklyn",
+          "link": "https://www.mta.info/alerts",
+          "done": false
+        },
+        {
+          "id": "dec26-16",
+          "time": "5:15–6:45 PM",
+          "category": "Must see",
+          "section": "03 · Dyker Heights after dark",
+          "title": "Dyker Heights Christmas lights",
+          "note": "Free self-guided loop. Start at 86th St and 12th Ave, walk toward 83rd, return via 13th. Focus on 83rd–86th Streets between 11th and 13th Avenues.",
+          "map": "86th St and 12th Ave Dyker Heights Brooklyn",
+          "done": false
+        },
+        {
+          "id": "dec26-17",
+          "time": "6:45–7:30 PM",
+          "category": "Meal",
+          "section": "03 · Dyker Heights after dark",
+          "title": "Dinner or hot chocolate",
+          "note": "Warm up in Dyker Heights or Bay Ridge before the ride back.",
+          "done": false
+        },
+        {
+          "id": "dec26-18",
+          "time": "7:30 PM onward",
+          "category": "Travel",
+          "section": "03 · Dyker Heights after dark",
+          "title": "Return via Manhattan",
+          "note": "R to Times Sq–42 St, then bus 320 from Port Authority to Harmony Suites. Allow two hours or more.",
+          "map": "https://www.google.com/maps/dir/?api=1&origin=86%20St%20Station%20%28R%29%2C%20Brooklyn%2C%20NY&destination=Harmony%20Suites%2C%20455%20Plaza%20Drive%2C%20Secaucus%2C%20NJ&travelmode=transit",
+          "link": "https://www.mta.info/alerts",
+          "done": false
+        }
+      ]
     },
     {
-      "id": "d3",
-      "label": "Dec 28 · NYC → Washington, DC",
+      "id": "dec27",
+      "label": "Dec 27 · Downtown",
+      "heading": "Sunday · December 27, 2026",
+      "subtitle": "9/11 Museum, Wall Street & the $8 skyline ride",
+      "forecast": "51° / 42°F (11° / 6°C) · Partly sunny, cloudier later, 50% chance of rain at night · Dec 22 forecast",
+      "weatherUrl": "https://forecast.weather.gov/MapClick.php?lat=40.71&lon=-74.01",
+      "backup": "If rain moves in, extend the museum, Oculus and Brookfield Place visits. Swap the river trip for an indoor lunch, cafés and shops around SoHo, Little Italy and Chinatown, or the Holiday Nostalgia Train. Save the ferry and tram for a clear day.",
       "items": [
+        {
+          "id": "dec27-1",
+          "time": "Early morning",
+          "category": "Travel",
+          "section": "01 · World Trade Center",
+          "title": "Check out and transfer downtown",
+          "note": "Three nights from Dec 24 end today. Confirm luggage storage and tonight’s base. Allow time for bus 320 to Port Authority and the E to World Trade Center. Eat breakfast before leaving if needed.",
+          "map": "https://www.google.com/maps/dir/?api=1&origin=Plaza%20Dr%20%26%20Harmon%20Meadow%20Blvd%2C%20Secaucus%2C%20NJ&destination=Port%20Authority%20Bus%20Terminal%2C%20New%20York%2C%20NY&travelmode=transit",
+          "link": "https://www.njtransit.com/holiday-service-guide",
+          "done": false
+        },
+        {
+          "id": "dec27-2",
+          "time": "7:45 AM",
+          "category": "Meal",
+          "section": "01 · World Trade Center",
+          "title": "Breakfast",
+          "note": "Eat before heading to the memorial.",
+          "done": false
+        },
+        {
+          "id": "dec27-3",
+          "time": "8:30 AM",
+          "category": "Must see",
+          "section": "01 · World Trade Center",
+          "title": "9/11 Memorial reflecting pools",
+          "note": "Free plaza, open from 8 AM.",
+          "map": "9/11 Memorial Manhattan",
+          "link": "https://www.911memorial.org/visit",
+          "done": false
+        },
+        {
+          "id": "dec27-4",
+          "time": "9–11:15 AM",
+          "category": "Must see",
+          "section": "01 · World Trade Center",
+          "title": "9/11 Memorial Museum",
+          "note": "Explorer #5 · Reserve 9 AM in Go City. Allow at least two hours. Expect holiday crowds even with extended hours.",
+          "map": "9/11 Memorial Museum 180 Greenwich Street NYC",
+          "link": "https://gocity.com/en/new-york/attractions/911-memorial-and-museum",
+          "done": false
+        },
+        {
+          "id": "dec27-5",
+          "time": "11:15 AM",
+          "category": "Recommended",
+          "section": "01 · World Trade Center",
+          "title": "Oculus",
+          "note": "Free architecture and indoor shopping.",
+          "map": "Oculus World Trade Center NYC",
+          "done": false
+        },
+        {
+          "id": "dec27-6",
+          "time": "11:45 AM",
+          "category": "Recommended",
+          "section": "01 · World Trade Center",
+          "title": "Brookfield Place Winter Garden",
+          "note": "Indoor waterfront atrium, free.",
+          "map": "Brookfield Place Winter Garden NYC",
+          "done": false
+        },
+        {
+          "id": "dec27-7",
+          "time": "12:15–1 PM",
+          "category": "Meal",
+          "section": "01 · World Trade Center",
+          "title": "Downtown lunch",
+          "note": "Hudson Eats, Los Tacos No. 1 on Church Street, Eataly Downtown or Joe’s Pizza in the Financial District.",
+          "map": "Hudson Eats Brookfield Place NYC",
+          "done": false
+        },
+        {
+          "id": "dec27-8",
+          "time": "1 PM",
+          "category": "Recommended",
+          "section": "02 · Financial District on foot",
+          "title": "Trinity Church",
+          "note": "Exterior on Broadway.",
+          "map": "Trinity Church Wall Street NYC",
+          "done": false
+        },
+        {
+          "id": "dec27-9",
+          "time": "1:15 PM",
+          "category": "Must see",
+          "section": "02 · Financial District on foot",
+          "title": "Federal Hall & Wall Street",
+          "note": "Federal Hall exterior, then NYSE at 1:25, Fearless Girl at 1:35 and Wall Street at 1:45. All self-guided and free.",
+          "map": "Federal Hall Wall Street NYC",
+          "done": false
+        },
+        {
+          "id": "dec27-10",
+          "time": "2 PM",
+          "category": "Recommended",
+          "section": "02 · Financial District on foot",
+          "title": "Charging Bull",
+          "note": "Continue to Bowling Green and The Battery at 2:15. Start walking to Pier 11 at 2:40.",
+          "map": "Charging Bull NYC",
+          "done": false
+        },
+        {
+          "id": "dec27-11",
+          "time": "2:50 PM",
+          "category": "Travel",
+          "section": "03 · Ferry, sunset & tram",
+          "title": "Wall Street / Pier 11",
+          "note": "Buy a $5 NYC Ferry ticket. Check Astoria service alerts. This is not the Staten Island or Statue of Liberty ferry.",
+          "map": "Wall Street Pier 11 NYC Ferry",
+          "link": "https://www.ferry.nyc/service-alerts/",
+          "done": false
+        },
+        {
+          "id": "dec27-12",
+          "time": "3:08–3:53 PM",
+          "category": "Must see",
+          "section": "03 · Ferry, sunset & tram",
+          "title": "Astoria ferry to Roosevelt Island",
+          "note": "Target weekend sailing toward East 90th St. Confirm in the app. Sit upper left facing forward if conditions allow. Via Brooklyn Navy Yard, East 34th and Long Island City. Get off at Roosevelt Island.",
+          "map": "Roosevelt Island NYC Ferry Landing",
+          "link": "https://www.ferry.nyc/routes-and-schedules/astoria/",
+          "done": false
+        },
+        {
+          "id": "dec27-13",
+          "time": "4–5:15 PM",
+          "category": "Recommended",
+          "section": "03 · Ferry, sunset & tram",
+          "title": "Roosevelt Island sunset",
+          "note": "Follow the west waterfront for Manhattan views, then see Cornell Tech around 4:45. Walk to the tram at 5:15.",
+          "map": "Cornell Tech Roosevelt Island",
+          "done": false
+        },
+        {
+          "id": "dec27-14",
+          "time": "5:30 PM",
+          "category": "Must see",
+          "section": "03 · Ferry, sunset & tram",
+          "title": "Roosevelt Island Tram to Manhattan",
+          "note": "Tap with OMNY or contactless, $3. Stand at the left window facing forward or at the front for the skyline. Get off at East 60th St & Second Ave. Allow for queues.",
+          "map": "Roosevelt Island Tram Station Roosevelt Island NY",
+          "link": "https://www.rioc.ny.gov/community/transportation/tram",
+          "done": false
+        },
+        {
+          "id": "dec27-15",
+          "time": "5:45–7:15 PM",
+          "category": "Meal",
+          "section": "04 · Early night",
+          "title": "Indian dinner near the tram",
+          "note": "Aim for 6 PM at Spice Symphony Midtown East, 150 E 50th St. Indian Accent and Junoon are alternatives; Bungalow only with a reservation and time to go downtown.",
+          "map": "Spice Symphony 150 E 50th St NYC",
+          "link": "https://spicesymphony.com/page/locations-",
+          "done": false
+        },
+        {
+          "id": "dec27-16",
+          "time": "7:30–9 PM",
+          "category": "Travel",
+          "section": "04 · Early night",
+          "title": "Return, pack and sleep",
+          "note": "Pack by 8 PM, save the Amtrak tickets and check the early transfer. Aim to sleep at 9 PM.",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "dec28",
+      "label": "Dec 28 · DC train",
+      "heading": "Monday · December 28, 2026",
+      "subtitle": "Moynihan Train Hall → Washington, DC",
+      "forecast": "48°F (9°C) high · 50% chance of morning rain in NYC · Dec 22 forecast",
+      "weatherUrl": "https://forecast.weather.gov/MapClick.php?zoneid=NYZ072",
+      "backup": "Check transit before departure and leave earlier if needed. Protect the 5:45 AM station arrival.",
+      "items": [
+        {
+          "id": "dec28-1",
+          "time": "4:45 AM",
+          "category": "Travel",
+          "section": "01 · Leave New York",
+          "title": "Wake up",
+          "note": "Finish packing, check train status and have tickets ready.",
+          "done": false
+        },
+        {
+          "id": "dec28-2",
+          "time": "5:15 AM",
+          "category": "Travel",
+          "section": "01 · Leave New York",
+          "title": "Check out and leave",
+          "note": "Adjust departure for travel time from the hotel.",
+          "map": "Moynihan Train Hall New York",
+          "link": "https://www.mta.info/alerts",
+          "done": false
+        },
+        {
+          "id": "dec28-3",
+          "time": "5:45 AM",
+          "category": "Travel",
+          "section": "01 · Leave New York",
+          "title": "Arrive at Moynihan Train Hall (NYP)",
+          "note": "351 W 31st St. Check the departure board at 6 AM and listen for boarding announcements.",
+          "map": "Moynihan Train Hall New York",
+          "link": "https://www.amtrak.com/stations/nyp.html",
+          "done": false
+        },
         {
           "id": "d3a",
           "time": "6:32 AM",
@@ -806,13 +1104,33 @@
           "note": "",
           "category": "Travel",
           "section": "",
-          "map": "",
-          "link": "",
+          "map": "Washington Union Station DC",
+          "link": "https://www.amtrak.com/stations/was.html",
+          "done": false
+        },
+        {
+          "id": "dec28-6",
+          "time": "12:15 PM",
+          "category": "Travel",
+          "section": "02 · Washington, DC",
+          "title": "Arrive at the Capitol Visitor Center",
+          "note": "Allow 45 minutes for security and check-in.",
+          "map": "US Capitol Visitor Center Washington DC",
+          "link": "https://www.visitthecapitol.gov/",
+          "done": false
+        },
+        {
+          "id": "dec28-7",
+          "time": "1 PM EST",
+          "category": "Must see",
+          "section": "02 · Washington, DC",
+          "title": "Confirmed · U.S. Capitol Building tour",
+          "note": "Booked for December 28. Have the confirmation ready.",
+          "map": "US Capitol Visitor Center Washington DC",
+          "link": "https://www.visitthecapitol.gov/visit/book-a-tour",
           "done": false
         }
-      ],
-      "heading": "MONDAY · DEC 28",
-      "subtitle": "New York City → Washington, DC"
+      ]
     },
     {
       "id": "d4",
@@ -929,29 +1247,134 @@
   ],
   "logistics": [
     {
-      "id": "l1",
+      "id": "logistics1",
+      "label": "First stretch at a glance",
+      "text": "Dec 24 · Arrival & Grand Central · 2–4 miles · 1 pass choice\nDec 25 · Midtown Christmas · 5–7 miles · 1–2 choices\nDec 26 · Edge & Brooklyn · 7–9 miles · 1 choice\nDec 27 · Downtown & Roosevelt Island · 5–7 miles · 1 choice"
+    },
+    {
+      "id": "logistics2",
+      "label": "Separate costs",
+      "text": "Vessel $15–20, NYC Ferry $5 and tram $3: about $23–28 per person beyond the pass. Excludes regular transit, meals, shows and optional extras. Walk Brooklyn Bridge, DUMBO, Wall Street and Midtown independently."
+    },
+    {
+      "id": "logistics3",
+      "label": "Reservations",
+      "text": "Times are targets, not bookings unless marked confirmed. Check availability in Go City; change or cancel before each deadline to avoid losing a choice. Confirm Christmas dining directly."
+    },
+    {
+      "id": "logistics4",
+      "label": "Explorer · first five proposed choices",
+      "text": "#1 Madame Tussauds + Jumanji ($37) · #2 Radio City tour ($44, optional) · #3 Empire State Building ($66) · #4 Edge ($69) · #5 9/11 Museum ($36). Numbers identify planned choices, not actual scans."
+    },
+    {
+      "id": "logistics5",
+      "label": "Explorer · return to NYC",
+      "text": "#6 Jan 2: Statue of Liberty and Ellis Island ferry ($26), earliest available morning from The Battery. Allow 4–5 hours. No crown or pedestal.\n#7 Jan 3: Intrepid Museum ($38).\n#8 Jan 3: Harbor Lights Cruise ($55), target 7 PM; redeem in person at Circle Line at least 45 minutes early, subject to availability.\n#9 Jan 4: American Museum of Natural History ($43) with Central Park.\n#10 Flexible: One Times Square Skywalk ($53), not NYE event access."
+    },
+    {
+      "id": "logistics6",
+      "label": "Alternatives, not extra credits",
+      "text": "Big Bus 2-Day Downtown & Uptown ($87), One World Observatory ($51), Best of NYC Cruise ($52) or NYC Landmarks Cruise ($45). Swap for an optional choice. Advertised maximum for the proposed ten: $467, not guaranteed savings."
+    },
+    {
+      "id": "logistics7",
+      "label": "Dec 25 alternative",
+      "text": "Rockettes Christmas Spectacular at 4 PM, doors 2:30 PM. Separate ticket, not the backstage tour. If attending, shorten the market visit and move Macy’s and Empire State sunset to Jan 2 or 3."
+    },
+    {
+      "id": "logistics8",
+      "label": "Dec 27 rain alternative",
+      "text": "Holiday Nostalgia Train: vintage subway cars between 2 Av–Houston St and 96 St–2 Av, 10 AM–5 PM, regular subway fare. Try the tram before Jan 2 maintenance reduces service."
+    },
+    {
+      "id": "logistics9",
+      "label": "Return stretch · Dec 31–Jan 4",
+      "text": "Hold Jan 1 for brunch and a spa or sauna. Consider a separate helicopter tour Jan 2 (Jan 4 backup), only if clear and compatible with the island ferry. Check Rockefeller skating eligibility for Jan 4."
+    },
+    {
+      "id": "logistics10",
+      "label": "Still to fit on return",
+      "text": "SoHo, Little Italy and Chinatown food walk; free Staten Island Ferry; High Line and Chelsea Market; Hudson Yards evening lights; optional SUMMIT One Vanderbilt and a Broadway evening (separate tickets)."
+    },
+    {
+      "id": "logistics11",
       "label": "Rental car",
       "text": "Enterprise, Dec 30 at noon. Pick up at Cambridge Central Square Station, 25 River St, Cambridge, MA 02139. Return by noon on Dec 31 at 5124–28 Kennedy Blvd, West New York, NJ 07093."
     },
     {
-      "id": "l2",
+      "id": "logistics12",
       "label": "Driving suggestion",
       "text": "If driving on Dec 31, leave Cambridge by 6:00 AM and allow 5–6 hours."
     },
     {
-      "id": "l3",
+      "id": "logistics13",
       "label": "Jan 5 airport transfer",
       "text": "If staying in Secaucus, leave around 5:45–6:00 AM. The drive to EWR is estimated at 20–35 minutes; allow extra time for traffic. Aim to arrive by 7:00 AM for the 9:00 AM flight. Confirm the final hotel location. Rental car is returned Dec 31."
     }
   ],
   "links": [
     {
-      "id": "k1",
+      "id": "links1",
+      "label": "Go City · reserve timed entries and the island ferry",
+      "url": "https://gocity.com/en/new-york/reservations"
+    },
+    {
+      "id": "links2",
+      "label": "Harbor Lights · ticket window and schedule",
+      "url": "https://gocity.com/en/new-york/attractions/harbor-lights-cruise-circle-line-sightseeing"
+    },
+    {
+      "id": "links3",
+      "label": "Rockettes · Christmas Day performance",
+      "url": "https://www.msg.com/events-tickets/christmas-spectacular-starring-the-radio-city-rockettes-radio-city-music-hall-december-2026/3C006457D1A620D5"
+    },
+    {
+      "id": "links4",
+      "label": "Holiday Nostalgia Train · Sunday, Dec 27",
+      "url": "https://www.nytransitmuseum.org/program/2026holidayrides/2026-12-27/"
+    },
+    {
+      "id": "links5",
+      "label": "NYC Ferry · tickets and fares",
+      "url": "https://www.ferry.nyc/ticketing-info/"
+    },
+    {
+      "id": "links6",
+      "label": "Roosevelt Island · tram maintenance",
+      "url": "https://www.rioc.ny.gov/news-and-events/news/two-upcoming-roosevelt-island-tram-overhaul-projects-in-2027"
+    },
+    {
+      "id": "links7",
+      "label": "Brooklyn rain backup · Transit Museum",
+      "url": "https://www.nytransitmuseum.org/visit/"
+    },
+    {
+      "id": "links8",
+      "label": "Manhattan Helicopters · Deluxe tour",
+      "url": "https://manhattanhelicopters.com/manhattan-helicopter-tours/deluxe-manhattan-helicopter-tour/"
+    },
+    {
+      "id": "links9",
+      "label": "The Rink at Rockefeller Center · check Jan 4 access",
+      "url": "https://gocity.com/en/new-york/attractions/the-rink-rockerfeller-center"
+    },
+    {
+      "id": "links10",
+      "label": "National Weather Service · regional alerts",
+      "url": "https://www.weather.gov/okx/"
+    },
+    {
+      "id": "links11",
+      "label": "National Weather Service · Washington, DC",
+      "url": "https://forecast.weather.gov/MapClick.php?lat=38.8899&lon=-77.0091"
+    },
+    {
+      "id": "links12",
       "label": "Open Boston-to-New-Jersey driving directions ↗",
       "url": "https://www.google.com/maps/dir/Cambridge+Central+Square+Station,+25+River+St,+Cambridge,+MA/5124-28+Kennedy+Blvd,+West+New+York,+NJ+07093/"
     },
     {
-      "id": "k2",
+      "id": "links13",
       "label": "Open Secaucus-to-Newark Airport directions ↗",
       "url": "https://www.google.com/maps/dir/Secaucus,+NJ/Newark+Liberty+International+Airport/"
     }
@@ -963,64 +1386,82 @@
     },
     {
       "id": "c2",
-      "name": "New York"
+      "name": "Newark"
     },
     {
       "id": "c3",
-      "name": "Washington, DC"
+      "name": "NYC"
     },
     {
       "id": "c4",
-      "name": "Boston"
+      "name": "Washington, DC"
     },
     {
       "id": "c5",
-      "name": "New Jersey"
+      "name": "Boston"
     },
     {
       "id": "c6",
+      "name": "NYC"
+    },
+    {
+      "id": "c7",
+      "name": "Newark"
+    },
+    {
+      "id": "c8",
       "name": "Seattle"
     }
   ],
   "tasks": [
     {
       "id": "t1",
-      "text": "Confirm final hotel location",
+      "text": "Dec 24 · Check flight, storm alerts and Newark transit",
       "done": false
     },
     {
       "id": "t2",
-      "text": "Save flight details and boarding passes",
+      "text": "Dec 25 · Reserve Christmas lunch and dinner",
       "done": false
     },
     {
       "id": "t3",
-      "text": "Confirm rental car pickup and return",
+      "text": "Dec 25 · Choose 3:45 PM Empire State sunset or 4 PM Rockettes; reserve accordingly",
       "done": false
     },
     {
       "id": "t4",
-      "text": "Plan NYC sightseeing and restaurants",
+      "text": "Dec 26 · Reserve Edge for 9 AM",
       "done": false
     },
     {
       "id": "t5",
-      "text": "Plan Washington, DC sightseeing",
+      "text": "Dec 26 · Buy Vessel separately for 11 AM",
       "done": false
     },
     {
       "id": "t6",
-      "text": "Plan Boston sightseeing and restaurants",
+      "text": "Dec 27 · Reserve 9/11 Museum for 9 AM",
       "done": false
     },
     {
       "id": "t7",
-      "text": "Confirm Dec 31 driving plan",
+      "text": "Dec 27 · Check the Astoria ferry and tram before leaving Wall Street",
       "done": false
     },
     {
       "id": "t8",
-      "text": "Plan Jan 5 airport transfer",
+      "text": "Dec 27 · Pack and save train and Capitol tickets",
+      "done": false
+    },
+    {
+      "id": "t9",
+      "text": "Jan 2 · Reserve the earliest available Statue of Liberty ferry",
+      "done": false
+    },
+    {
+      "id": "t10",
+      "text": "Jan 2 or 4 · Decide on the helicopter after checking visibility",
       "done": false
     }
   ],
@@ -1031,12 +1472,17 @@
   <script>
     // Captured before rendering so "Download page" can rebuild a clean copy with the current data embedded.
     const TEMPLATE = document.documentElement.outerHTML;
-    const STORE_KEY = 'trip-planner-v1';
+    const STORE_KEY = 'nyc-christmas-2026-dec22';
     const DEFAULTS = JSON.parse(document.getElementById('trip-data').textContent);
 
     const SCHEMAS = {
       stops: { name: 'trip stop', fields: [['date', 'Date (e.g. DEC 24–27)', 'text', true], ['title', 'Title', 'text', true], ['detail', 'Details'], ['tag', 'Tag (optional)']] },
-      days: { name: 'day', fields: [['label', 'Tab label (e.g. Dec 26 · Museums)', 'text', true], ['heading', 'Date heading (e.g. SATURDAY · DEC 26)'], ['subtitle', 'Day title (e.g. Bryant Park & Midtown)']] },
+      days: { name: 'day', fields: [
+        ['label', 'Tab label (e.g. Dec 26 · Museums)', 'text', true],
+        ['heading', 'Date heading (e.g. SATURDAY · DEC 26)'], ['subtitle', 'Day title'],
+        ['forecast', 'Forecast and date checked', 'textarea'], ['weatherUrl', 'Live forecast link', 'url'],
+        ['backup', 'Weather backup', 'textarea']
+      ] },
       items: { name: 'stop', fields: [['time', 'Time (e.g. 9:00–10:20 AM)'], ['title', 'Activity', 'text', true], ['category', 'Type', 'select'], ['section', 'Section heading (optional, e.g. 02 · Holiday markets)'], ['note', 'Notes, address, confirmation #', 'textarea'], ['map', 'Place for “Map & directions” (or paste a Google Maps link)', 'place'], ['link', 'Official site link (optional)', 'url']] },
       logistics: { name: 'logistics entry', fields: [['label', 'Label', 'text', true], ['text', 'Details', 'textarea']] },
       links: { name: 'link', fields: [['label', 'Link text', 'text', true], ['url', 'URL (https://…)', 'url', true]] },
@@ -1152,6 +1598,7 @@
         let lastSection = '';
         const done = d.items.filter((i) => i.done).length;
         const route = routeHref(d);
+        const weather = d.weatherUrl && safeUrl(d.weatherUrl);
         const rows = d.items.map((it) => {
           let head = '';
           if ((it.section || '') !== lastSection) {
@@ -1189,6 +1636,11 @@
               ${route ? `<a href="${esc(route)}" target="_blank" rel="noopener noreferrer">Route overview · Subway, bus &amp; walking ↗</a>` : ''}
             </div>
           </div>
+          ${d.forecast || d.backup || weather ? `<div class="forecast details">
+            ${d.forecast ? `<strong>${esc(d.forecast)}</strong>` : ''}
+            ${d.backup ? `<p>${esc(d.backup)}</p>` : ''}
+            ${weather ? `<a href="${esc(weather)}" target="_blank" rel="noopener noreferrer">Live forecast ↗</a>` : ''}
+          </div>` : ''}
           <div class="agenda">
             ${rows || '<p class="empty">Nothing planned yet. Turn on “Edit page” to add stops.</p>'}
           </div>
