@@ -211,12 +211,12 @@
   <script type="application/json" id="trip-data">
 {
   "version": 2,
-  "savedAt": 1797984475501,
+  "savedAt": 1797984551236,
   "meta": {
-    "eyebrow": "New York City · First stretch",
+    "eyebrow": "New York · Washington, DC · Boston",
     "title": "Christmas in New York",
     "subtitle": "December 23, 2026 – January 5, 2027 · NYC, Washington, DC & Boston",
-    "timesNote": "All times Eastern except Seattle departure. Forecasts are snapshots from the evening of Dec 22, 2026. Check the live links before heading out.",
+    "timesNote": "All times local. Forecasts are snapshots from the evening of Dec 22, 2026. Check the live links before heading out.",
     "routeTitle": "December 23 – January 5 · Trip route",
     "routeNote": "Dec 29, 10 PM: overnight train from DC to Boston, arriving Dec 30 at 10:14 AM. Boston and Cambridge: Harvard and MIT. Drive back to NYC early Dec 31. New York through Jan 4; depart Newark for Seattle Jan 5 at 9 AM.",
     "footer": "Christmas in New York · 2026"
@@ -238,31 +238,38 @@
     },
     {
       "id": "stops3",
-      "date": "DEC 24–27",
+      "date": "DEC 24–28",
       "title": "New York City",
-      "detail": "Hotel: Harmony Suites, Secaucus",
-      "tag": "3 nights"
+      "detail": "Harmony Suites, 455 Plaza Drive, Secaucus, NJ. Check in Dec 24 and again Dec 31.",
+      "tag": "First stay · 4 nights"
     },
     {
       "id": "stops4",
       "date": "DEC 28",
       "title": "New York City → Washington, DC",
-      "detail": "Travel: 6:32 AM – 9:53 AM Reach Moynihan at 5:45 AM. Capitol Visitor Center at 12:15 PM; confirmed tour at 1 PM EST.",
-      "tag": ""
+      "detail": "New York Penn Station 6:32 AM → Washington Union Station 9:53 AM. Stay at Motto by Hilton Washington DC Downtown. Avis at noon conflicts with 12:15 PM Capitol arrival for the 1 PM tour.",
+      "tag": "Northeast Regional 113"
     },
     {
       "id": "stops5",
       "date": "DEC 29–30",
       "title": "Washington, DC → Boston",
-      "detail": "Travel: 10:00 PM – 10:14 AM (+1)",
-      "tag": ""
+      "detail": "Washington Union Station 10:00 PM → Boston Back Bay Station 10:14 AM on Dec 30. Stay at DoubleTree Suites by Hilton Boston – Cambridge.",
+      "tag": "Northeast Regional 66 · Overnight"
     },
     {
       "id": "stops6",
       "date": "DEC 30–31",
       "title": "Boston → New Jersey · Rental car",
-      "detail": "Estimated drive: 4–5 hours; allow 5–6 hours.",
+      "detail": "Enterprise: Cambridge Central Square Station Dec 30 at noon → West New York, NJ Dec 31 at noon. Allow 5–6 hours for the drive.",
       "tag": "Compact SUV · confirmed rental"
+    },
+    {
+      "id": "stay2",
+      "date": "DEC 31–JAN 5",
+      "title": "New York City · Return",
+      "detail": "Check back into Harmony Suites in Secaucus on Dec 31 after returning the car.",
+      "tag": "Second stay · 5 nights"
     },
     {
       "id": "stops7",
@@ -337,11 +344,11 @@
         {
           "id": "d2a",
           "time": "7:50–8:30 AM",
-          "title": "Bag drop & freshen up · Check in: Harmony Suites, Secaucus",
+          "title": "Bag drop · Harmony Suites, Secaucus",
           "category": "Travel",
           "section": "01 · Arrival & rest",
-          "note": "Drop bags; confirm early luggage storage.\nHotel: Harmony Suites, Secaucus · 3 nights.",
-          "map": "Harmony Suites, 455 Plaza Drive, Secaucus, NJ",
+          "note": "Dec 24 check-in · 455 Plaza Drive. Confirm early luggage storage; room access may be later. Stay until the Dec 28 train.",
+          "map": "https://maps.app.goo.gl/BGqipRz5WCrPZG9J6?g_st=ic",
           "link": "",
           "done": false
         },
@@ -884,8 +891,8 @@
           "time": "Early morning",
           "category": "Travel",
           "section": "01 · World Trade Center",
-          "title": "Check out and transfer downtown",
-          "note": "Three nights from Dec 24 end today. Confirm luggage storage and tonight’s base. Allow time for bus 320 to Port Authority and the E to World Trade Center. Eat breakfast before leaving if needed.",
+          "title": "Harmony Suites → Lower Manhattan",
+          "note": "Allow time for bus 320 to Port Authority and the E to World Trade Center. Eat breakfast before leaving if needed.",
           "map": "https://www.google.com/maps/dir/?api=1&origin=Plaza%20Dr%20%26%20Harmon%20Meadow%20Blvd%2C%20Secaucus%2C%20NJ&destination=Port%20Authority%20Bus%20Terminal%2C%20New%20York%2C%20NY&travelmode=transit",
           "link": "https://www.njtransit.com/holiday-service-guide",
           "done": false
@@ -1041,7 +1048,8 @@
           "category": "Travel",
           "section": "04 · Early night",
           "title": "Return, pack and sleep",
-          "note": "Pack by 8 PM, save the Amtrak tickets and check the early transfer. Aim to sleep at 9 PM.",
+          "note": "Return to Harmony Suites via bus 320 from Port Authority. Pack, save Amtrak tickets and arrange an early ride to Moynihan.",
+          "map": "https://maps.app.goo.gl/BGqipRz5WCrPZG9J6?g_st=ic",
           "done": false
         }
       ]
@@ -1057,7 +1065,7 @@
       "items": [
         {
           "id": "dec28-1",
-          "time": "4:45 AM",
+          "time": "4:15 AM",
           "category": "Travel",
           "section": "01 · Leave New York",
           "title": "Wake up",
@@ -1066,12 +1074,12 @@
         },
         {
           "id": "dec28-2",
-          "time": "5:15 AM",
+          "time": "4:45 AM",
           "category": "Travel",
           "section": "01 · Leave New York",
-          "title": "Check out and leave",
-          "note": "Adjust departure for travel time from the hotel.",
-          "map": "Moynihan Train Hall New York",
+          "title": "Check out of Harmony Suites",
+          "note": "Suggested rideshare departure from Secaucus. Check traffic and allow an hour to reach the station.",
+          "map": "https://www.google.com/maps/dir/Harmony+Suites+Secaucus+NJ/Moynihan+Train+Hall+NYC/",
           "link": "https://www.mta.info/alerts",
           "done": false
         },
@@ -1089,8 +1097,8 @@
         {
           "id": "d3a",
           "time": "6:32 AM",
-          "title": "Depart New York City",
-          "note": "",
+          "title": "Northeast Regional 113 · Depart New York Penn Station",
+          "note": "Amtrak from New York Penn (NYP) to Washington Union Station (WAS).",
           "category": "Travel",
           "section": "",
           "map": "",
@@ -1100,12 +1108,34 @@
         {
           "id": "d3b",
           "time": "9:53 AM",
-          "title": "Arrive Washington, DC",
-          "note": "",
+          "title": "Arrive at Washington Union Station",
+          "note": "Northeast Regional 113 · Washington, DC.",
           "category": "Travel",
           "section": "",
           "map": "Washington Union Station DC",
           "link": "https://www.amtrak.com/stations/was.html",
+          "done": false
+        },
+        {
+          "id": "motto-bags",
+          "time": "After arrival",
+          "title": "Motto by Hilton Washington DC Downtown",
+          "category": "Travel",
+          "section": "02 · Washington, DC",
+          "note": "627 H Street NW. Request luggage storage before heading to the Capitol. Regular check-in starts at 3 PM.",
+          "map": "Motto by Hilton Washington DC Downtown 627 H St NW",
+          "link": "https://www.hilton.com/en/hotels/wasuaua-motto-washington-dc-downtown/",
+          "done": false
+        },
+        {
+          "id": "avis-pickup",
+          "time": "12:00 PM",
+          "title": "Avis · Penn Quarter Garage (adjustable)",
+          "category": "Travel",
+          "section": "02 · Washington, DC",
+          "note": "Current pickup conflicts with 12:15 PM Capitol arrival. Suggest moving to 3:30 PM after the tour and shifting the 24-hour return with Avis. Not changed. Walk in at 433 7th St NW, elevator lobby P1.",
+          "map": "433 7th St NW Washington DC",
+          "link": "https://www.avis.com/en/locations/nam/us/dc/washington/avdc3",
           "done": false
         },
         {
@@ -1129,6 +1159,16 @@
           "map": "US Capitol Visitor Center Washington DC",
           "link": "https://www.visitthecapitol.gov/visit/book-a-tour",
           "done": false
+        },
+        {
+          "id": "motto-in",
+          "time": "From 3 PM",
+          "category": "Travel",
+          "section": "02 · Washington, DC",
+          "title": "Check in · Motto by Hilton Washington DC Downtown",
+          "note": "Return after the Capitol tour and any rescheduled Avis pickup.",
+          "map": "Motto by Hilton Washington DC Downtown 627 H Street NW",
+          "done": false
         }
       ]
     },
@@ -1137,25 +1177,44 @@
       "label": "Dec 29–30 · Washington, DC → Boston",
       "items": [
         {
+          "id": "motto-out",
+          "time": "Dec 29 · By 11 AM",
+          "category": "Travel",
+          "title": "Check out of Motto by Hilton Washington DC Downtown",
+          "note": "Arrange luggage storage until the evening train.",
+          "map": "Motto by Hilton Washington DC Downtown 627 H St NW",
+          "done": false
+        },
+        {
+          "id": "avis-return",
+          "time": "Dec 29 · Noon",
+          "category": "Travel",
+          "title": "Return Avis · Penn Quarter Garage",
+          "note": "Same garage, 616 E St NW, level 1. Target 24 hours after pickup. If Avis confirms a different pickup, confirm the revised return too.",
+          "map": "Avis Penn Quarter Garage 616 E St NW Washington DC",
+          "link": "https://www.avis.com/en/locations/nam/us/dc/washington/avdc3",
+          "done": false
+        },
+        {
           "id": "d4a",
           "time": "10:00 PM",
-          "title": "Depart Washington, DC",
-          "note": "",
+          "title": "Northeast Regional 66 · Washington Union Station",
+          "note": "Dec 29 · Overnight to Boston Back Bay. Aim to arrive by 9:30 PM.",
           "category": "Travel",
           "section": "",
-          "map": "",
-          "link": "",
+          "map": "Washington Union Station DC",
+          "link": "https://www.amtrak.com/stations/was.html",
           "done": false
         },
         {
           "id": "d4b",
           "time": "10:14 AM (+1)",
-          "title": "Arrive Boston",
-          "note": "",
+          "title": "Arrive at Boston Back Bay Station",
+          "note": "Dec 30 · Northeast Regional 66. Get off at Back Bay (BBY), not South Station. Continue to Cambridge for the noon pickup.",
           "category": "Travel",
           "section": "",
-          "map": "",
-          "link": "",
+          "map": "Boston Back Bay Station Boston MA",
+          "link": "https://www.amtrak.com/stations/bby.html",
           "done": false
         },
         {
@@ -1165,8 +1224,18 @@
           "note": "Cambridge Central Square Station, 25 River St, Cambridge, MA 02139.\nCompact SUV · confirmed rental.",
           "category": "Travel",
           "section": "",
-          "map": "",
+          "map": "Enterprise Rent-A-Car 25 River St Cambridge MA",
           "link": "",
+          "done": false
+        },
+        {
+          "id": "doubletree",
+          "time": "Dec 30 · From 3 PM",
+          "title": "Check in · DoubleTree Suites by Hilton Boston – Cambridge",
+          "category": "Travel",
+          "note": "400 Soldiers Field Road, Boston, MA. Check out early tomorrow for the drive to New Jersey.",
+          "map": "DoubleTree Suites by Hilton 400 Soldiers Field Road Boston MA",
+          "link": "https://www.hilton.com/en/hotels/bossbdt-doubletree-suites-boston-cambridge/hotel-info/",
           "done": false
         }
       ],
@@ -1180,7 +1249,7 @@
         {
           "id": "d5a",
           "time": "By 6:00 AM",
-          "title": "Leave Cambridge (if driving Dec 31)",
+          "title": "Check out of DoubleTree Suites and drive to New Jersey",
           "note": "Estimated drive: 4–5 hours; allow 5–6 hours.",
           "category": "Travel",
           "section": "",
@@ -1190,13 +1259,22 @@
         },
         {
           "id": "d5b",
-          "time": "By noon",
-          "title": "Return rental car",
-          "note": "5124–28 Kennedy Blvd, West New York, NJ 07093.",
+          "time": "12:00 PM",
+          "title": "Return Enterprise rental · West New York, NJ",
+          "note": "Trip details: 5125-28 Kennedy Boulevard. Enterprise lists 5124-28 Kennedy Boulevard, West New York, NJ 07093. Verify the street number before driving.",
           "category": "Travel",
           "section": "",
-          "map": "",
-          "link": "",
+          "map": "Enterprise Rent-A-Car West New York NJ Kennedy Boulevard",
+          "link": "https://www.enterprise.com/en/car-rental-locations/us/nj/west-new-york-2456.html",
+          "done": false
+        },
+        {
+          "id": "harmony-return",
+          "time": "After return",
+          "title": "Dec 31 check-in · Harmony Suites",
+          "category": "Travel",
+          "note": "Second NYC stay · 455 Plaza Drive, Secaucus, NJ. Drop bags if the room is not yet ready.",
+          "map": "https://maps.app.goo.gl/BGqipRz5WCrPZG9J6?g_st=ic",
           "done": false
         }
       ],
@@ -1210,7 +1288,7 @@
         {
           "id": "d6a",
           "time": "5:45–6:00 AM",
-          "title": "Leave for EWR (if staying in Secaucus)",
+          "title": "Check out of Harmony Suites and leave for EWR",
           "note": "Drive is estimated at 20–35 minutes; allow extra time for traffic.",
           "category": "Travel",
           "section": "",
@@ -1298,18 +1376,18 @@
     },
     {
       "id": "logistics11",
-      "label": "Rental car",
-      "text": "Enterprise, Dec 30 at noon. Pick up at Cambridge Central Square Station, 25 River St, Cambridge, MA 02139. Return by noon on Dec 31 at 5124–28 Kennedy Blvd, West New York, NJ 07093."
+      "label": "Rental cars",
+      "text": "Avis · Penn Quarter Garage, Washington, DC. Dec 28 at noon to Dec 29 at noon (24 hours, same location). Consider moving both times to 3:30 PM to protect the Capitol tour.\nEnterprise · Cambridge Central Square Station, 25 River St, Cambridge, MA, Dec 30 at noon. Return Dec 31 at noon to West New York, NJ. Verify Kennedy Boulevard street number in the Dec 31 plan."
     },
     {
       "id": "logistics12",
       "label": "Driving suggestion",
-      "text": "If driving on Dec 31, leave Cambridge by 6:00 AM and allow 5–6 hours."
+      "text": "Leave DoubleTree Suites by 6 AM on Dec 31. Allow 5–6 hours plus a buffer for fuel, traffic and the noon return."
     },
     {
       "id": "logistics13",
       "label": "Jan 5 airport transfer",
-      "text": "If staying in Secaucus, leave around 5:45–6:00 AM. The drive to EWR is estimated at 20–35 minutes; allow extra time for traffic. Aim to arrive by 7:00 AM for the 9:00 AM flight. Confirm the final hotel location. Rental car is returned Dec 31."
+      "text": "Leave Harmony Suites in Secaucus around 5:45–6 AM by taxi or rideshare. Allow extra time for traffic. Aim to reach Newark by 7 AM for the 9 AM flight."
     }
   ],
   "links": [
@@ -1371,7 +1449,7 @@
     {
       "id": "links12",
       "label": "Open Boston-to-New-Jersey driving directions ↗",
-      "url": "https://www.google.com/maps/dir/Cambridge+Central+Square+Station,+25+River+St,+Cambridge,+MA/5124-28+Kennedy+Blvd,+West+New+York,+NJ+07093/"
+      "url": "https://www.google.com/maps/dir/DoubleTree+Suites+400+Soldiers+Field+Road+Boston+MA/Enterprise+Rent-A-Car+West+New+York+NJ+Kennedy+Boulevard/"
     },
     {
       "id": "links13",
@@ -1414,6 +1492,16 @@
     }
   ],
   "tasks": [
+    {
+      "id": "avis-time",
+      "text": "Confirm adjusted Avis pickup and 24-hour return to protect the Capitol tour",
+      "done": false
+    },
+    {
+      "id": "enterprise-address",
+      "text": "Verify the Enterprise return address in West New York before driving",
+      "done": false
+    },
     {
       "id": "t1",
       "text": "Dec 24 · Check flight, storm alerts and Newark transit",
@@ -1472,7 +1560,7 @@
   <script>
     // Captured before rendering so "Download page" can rebuild a clean copy with the current data embedded.
     const TEMPLATE = document.documentElement.outerHTML;
-    const STORE_KEY = 'nyc-christmas-2026-dec22';
+    const STORE_KEY = 'nyc-christmas-2026-travel';
     const DEFAULTS = JSON.parse(document.getElementById('trip-data').textContent);
 
     const SCHEMAS = {
