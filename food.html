@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b2a">
+  <title>Where to eat in NYC · Christmas in New York</title>
+  <style>
+    :root {
+      --ink:#18312f; --deep:#102b2a; --green:#315e50; --muted:#50675f;
+      --red:#983d31; --line:#deddd1; --paper:#fbfaf6; --soft:#edf2ed;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:15px/1.5 Arial,sans-serif; }
+    header { color:var(--paper); background:var(--deep); border-bottom:4px solid #c79f60; }
+    main, .intro { max-width:1080px; padding:24px; margin:auto; }
+    .intro { padding-block:20px 30px; }
+    .mast, .summary, .row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; }
+    .mast, .tag, label { font-size:11px; font-weight:bold; text-transform:uppercase; letter-spacing:.1em; }
+    .mast { color:#e7c994; }
+    .mast a { color:inherit; }
+    h1, h2, h3 { font:normal 27px/1.12 Georgia,serif; margin:0; }
+    h1 { font-size:clamp(38px,7vw,64px); margin:24px 0 8px; }
+    p { margin:0; }
+    header p { color:#d2e4da; }
+    nav, .links { display:flex; flex-wrap:wrap; gap:7px; }
+    button, select, input, .links a {
+      color:var(--ink); background:white; font:inherit; border:1px solid var(--line);
+      border-radius:9px; padding:9px 11px; min-height:42px;
+    }
+    button, select { cursor:pointer; }
+    button { border-radius:24px; font-size:14px; }
+    button[aria-pressed="true"] { color:white; background:var(--green); border-color:var(--green); }
+    :focus-visible { outline:3px solid #c48024; outline-offset:2px; }
+    .filters { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; margin:18px 0 8px; }
+    label { color:var(--muted); }
+    select, input { display:block; width:100%; margin-top:4px; font:16px Arial,sans-serif; }
+    .summary, .tip, footer { font-size:14px; color:var(--muted); }
+    #reset { background:none; border:none; color:var(--green); text-decoration:underline; }
+    .tip { padding:9px 12px; background:var(--soft); border-left:3px solid var(--green); }
+    summary { cursor:pointer; }
+    section { scroll-margin-top:16px; }
+    h2 { display:flex; align-items:center; gap:14px; margin:30px 0 14px; }
+    h2::after { content:""; flex:1; border-top:1px solid var(--line); }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    article { border:1px solid var(--line); border-radius:15px; padding:18px; background:white; display:flex; flex-direction:column; gap:7px; }
+    .tag { color:var(--red); }
+    .pick { color:var(--green); }
+    h3 { font-size:23px; font-weight:bold; }
+    a { color:var(--green); text-underline-offset:3px; }
+    .address { font-size:14px; }
+    .detail { color:var(--muted); }
+    .links { margin-top:auto; padding-top:6px; }
+    .links a { background:var(--soft); color:var(--green); font-size:13px; font-weight:bold; text-decoration:none; display:flex; align-items:center; }
+    .links a:hover, button:hover { border-color:var(--green); }
+    footer { padding:28px 0; }
+    @media (max-width:850px) {
+      main, .intro { padding:16px; }
+      h1 { margin:12px 0 0; font-size:32px; }
+      header p { display:none; }
+      .filters { grid-template-columns:repeat(2,minmax(0,1fr)); margin:12px 0 0; gap:6px 10px; }
+      .filters label:last-child { grid-column:1/-1; }
+      nav { gap:5px; }
+      button { padding:6px 9px; font-size:13px; }
+      .summary { font-size:13px; }
+      .grid { grid-template-columns:1fr; }
+      article { padding:15px; }
+      h2 { font-size:24px; }
+    }
+    @media print {
+      nav, .filters, #reset, footer, .mast a { display:none; }
+      main, .intro { padding:0; }
+      header, header p, .mast { background:white; color:black; }
+      article { break-inside:avoid; }
+      h2 { break-after:avoid; }
+      .grid { display:block; }
+      article { margin-bottom:10px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="intro">
+      <div class="mast"><a href="./">← Trip itinerary</a><span>NYC · Winter 2026–27</span></div>
+      <h1>Where to eat in NYC</h1>
+      <p>From a bagel before the ferry to a late-night halal cart. Tap an address for directions.</p>
+    </div>
+  </header>
+  <main>
+    <noscript>Enable JavaScript to browse and filter the food guide.</noscript>
+    <nav aria-label="Food lists" id="lists"></nav>
+    <div class="filters">
+      <label>Meal
+        <select id="meal">
+          <option value="">Any time</option>
+          <option>Breakfast</option><option>Brunch</option><option>Lunch</option>
+          <option>Snack</option><option>Dinner</option><option>Late night</option>
+        </select>
+      </label>
+      <label>Area
+        <select id="area"><option value="">All areas</option></select>
+      </label>
+      <label>Cuisine
+        <select id="cuisine"><option value="">All cuisines</option></select>
+      </label>
+      <label>How to eat
+        <select id="service">
+          <option value="">All options</option>
+          <option value="walk">Walk-in</option>
+          <option value="reserve">Reserve ahead</option>
+          <option value="pickup">Any pickup</option>
+          <option value="uber">Uber Eats</option>
+          <option value="dash">DoorDash</option>
+          <option value="seamless">Seamless</option>
+          <option value="direct">Order direct</option>
+        </select>
+      </label>
+      <label>Find a spot
+        <input type="search" id="query" placeholder="Thai, taco, SoHo…">
+      </label>
+    </div>
+    <div class="summary">
+      <span id="count" role="status"></span>
+      <button type="button" id="reset">Clear filters</button>
+    </div>
+    <details class="tip"><summary>Suggested times · Check holiday hours & pickup</summary>
+      Times are suggested visits, not live hours. Confirm holiday service before leaving.
+      Choose <strong>Pickup</strong> in the app and match the address. Links show pickup options found for that branch;
+      missing links mean unverified, not unavailable. “Reserve” is advice unless noted.</details>
+    <div id="results"></div>
+    <footer>Checked Dec 24, 2026 · New York local time · <a href="#lists">Back to filters ↑</a></footer>
+  </main>
+  <script>
+    const bagels = 'https://libertybagels.com/order/';
+    const lists = {
+      'Cafés & bakeries': [
+        {
+          name:'Ess-a-Bagel', area:'Midtown East', address:'831 Third Ave', cuisine:'Bagels',
+          meals:'Breakfast Brunch', time:'7–9 AM', pick:true, dish:'Everything bagel with Nova and scallion cream cheese',
+          tip:'Order before you leave the hotel to skip the sandwich line.',
+          dash:'https://www.doordash.com/store/ess-a-bagel-new-york-26247/'
+        },
+        {
+          name:'Liberty Bagels · Midtown', area:'Midtown West', address:'260 W 35th St', cuisine:'Bagels',
+          meals:'Breakfast Brunch', time:'7:30–9 AM', dish:'Bacon, egg and cheese on a sesame bagel',
+          tip:'Near Penn Station. Pick the 35th Street shop, not Seventh Avenue.', direct:bagels,
+          uber:'https://www.ubereats.com/store/liberty-bagels-midtown/yeTHNStTRcO-WLJppy8b1g'
+        },
+        {
+          name:'Liberty Bagels · Wall Street', area:'Financial District', address:'32 Broadway', cuisine:'Bagels',
+          meals:'Breakfast Brunch', time:'8–9 AM', dish:'Everything bagel with a schmear',
+          tip:'Order for FiDi before heading to the Statue of Liberty ferry. Leave time for security.', direct:bagels
+        },
+        {
+          name:'Liberty Bagels · Grand Central', area:'Midtown East', address:'5 E 47th St', cuisine:'Bagels',
+          meals:'Breakfast Brunch', time:'8–9 AM', dish:'Rainbow bagel with birthday cake cream cheese',
+          tip:'Just south of Channel Gardens. Check Christmas hours before the Radio City tour.', direct:bagels
+        },
+        {
+          name:'Culture Espresso', area:'Midtown West', address:'72 W 38th St', cuisine:'Coffee',
+          meals:'Breakfast Snack', time:'8–10 AM', dish:'Flat white and a warm chocolate chip cookie',
+          tip:'Good coffee break between Bryant Park and Herald Square.', site:'https://www.cultureespresso.com/'
+        },
+        {
+          name:'Breads Bakery', area:'Upper West Side', address:'1890 Broadway', cuisine:'Bakery',
+          meals:'Breakfast Snack', time:'8:30–10 AM', dish:'Chocolate babka and a coffee',
+          tip:'Near Lincoln Center. Allow a further 20-minute walk to Natural History.',
+          dash:'https://www.doordash.com/store/breads-bakery-new-york-703905/'
+        },
+        {
+          name:'Épicerie Boulud', area:'Midtown East', address:'1 Vanderbilt Ave', cuisine:'French café',
+          meals:'Breakfast Lunch', time:'9–11 AM', dish:'Pain au chocolat or quiche Lorraine',
+          tip:'A warm stop next to Grand Central. Check weekday service.',
+          dash:'https://www.doordash.com/store/23452077'
+        },
+        {
+          name:'Magnolia Bakery · Rockefeller', area:'Midtown West', address:'1240 Sixth Ave', cuisine:'Dessert',
+          meals:'Snack', time:'11 AM–noon', dish:'Classic banana pudding', pick:true,
+          tip:'This pickup is by Radio City, not the Grand Central counter.',
+          dash:'https://www.doordash.com/store/magnolia-bakery-new-york-22786/'
+        },
+        {
+          name:'Levain Bakery · Original', area:'Upper West Side', address:'167 W 74th St', cuisine:'Bakery',
+          meals:'Snack', time:'Noon–2 PM', dish:'Chocolate chip walnut cookie', pick:true,
+          tip:'Find the small downstairs shop on your walk from the museum. Closed Dec 25.',
+          direct:'https://levainbakery.com/pages/west-74th-street',
+          dash:'https://www.doordash.com/store/levain-bakery-new-york-24576712/'
+        },
+        {
+          name:'Ferrara Bakery & Cafe', area:'Little Italy', address:'195 Grand St', cuisine:'Italian pastry',
+          meals:'Snack', time:'2–3 PM', dish:'Mini cannoli and espresso',
+          tip:'Use the pastry counter rather than waiting for a table on the Chinatown walk.',
+          dash:'https://www.doordash.com/store/ferrara-bakery-&-cafe-new-york-894929/'
+        }
+      ],
+      'Street food & counters': [
+        {
+          name:'Mei Lai Wah', area:'Chinatown', address:'41 Mott St', cuisine:'Cantonese bakery',
+          meals:'Breakfast Snack', time:'9–11 AM', dish:'Baked roast pork bun with a pineapple crust',
+          tip:'Bring cash. The bakery moved from Bayard Street to Mott Street. Go early for the best selection.', site:'https://mlwbakery.com/'
+        },
+        {
+          name:'Wah Fung No. 1', area:'Chinatown', address:'79 Chrystie St', cuisine:'Cantonese roast meats',
+          meals:'Lunch', time:'10:30–11:30 AM', dish:'Roast pork over rice with cabbage',
+          tip:'Bring cash. Takeout line only; avoid Mondays. Skip a long queue before One World.'
+        },
+        {
+          name:'Los Tacos No. 1', area:'Chelsea', address:'75 Ninth Ave, Chelsea Market', cuisine:'Mexican',
+          meals:'Lunch Dinner', time:'11–11:45 AM', dish:'Adobada on corn and a grilled cactus taco', pick:true,
+          tip:'Order at the counter and eat standing up. Also at 229 W 43rd St near Times Square.',
+          site:'https://www.lostacos1.com/locations/'
+        },
+        {
+          name:'The Halal Guys', area:'Midtown West', address:'W 53rd St & Sixth Ave', cuisine:'Halal cart',
+          meals:'Lunch Dinner Late night', time:'11:30 AM–noon', dish:'Chicken and gyro combo over rice',
+          tip:'Try the white sauce and get hot sauce on the side. Confirm the exact pickup corner in the app.',
+          dash:'https://www.doordash.com/store/the-halal-guys-new-york-941431/'
+        },
+        {
+          name:'Mamoun’s Falafel', area:'Greenwich Village', address:'119 MacDougal St', cuisine:'Middle Eastern',
+          meals:'Lunch Snack Dinner', time:'Noon–1 PM', dish:'Falafel pita with tahini',
+          tip:'A quick handheld lunch just south of Washington Square Park.'
+        },
+        {
+          name:'Café Habana', area:'Nolita', address:'17 Prince St', cuisine:'Cuban & Mexican',
+          meals:'Lunch Snack Dinner', time:'2–4 PM', dish:'Grilled corn with cotija, chili and lime',
+          tip:'Add a Cuban sandwich for a bigger lunch while exploring SoHo.',
+          dash:'https://www.doordash.com/store/cafe-habana-%28prince-st%29-new-york-37414621/'
+        },
+        {
+          name:'Birria-Landia', area:'Lower East Side', address:'E Houston St & Bowery', cuisine:'Mexican truck',
+          meals:'Dinner Late night', time:'5–6 PM', dish:'Birria tacos and a cup of consommé', pick:true,
+          tip:'Dip the tacos while they’re still hot. Check the truck location before walking over.',
+          site:'https://birria-landia.com/locations/lower-east-side'
+        },
+        {
+          name:'Adel’s Famous Halal Food', area:'Midtown West', address:'1221 Sixth Ave', cuisine:'Halal cart',
+          meals:'Dinner Late night', time:'Around 6 PM', dish:'Mixed platter over spicy rice', pick:true,
+          tip:'Expect a line near opening. Check Seamless for pickup or try The Halal Guys if time is tight.',
+          seamless:'https://www.seamless.com/menu/adels-famous-halal-food-1221-6th-ave-new-york/7484544'
+        },
+        {
+          name:'Empanada Mama', area:'Hell’s Kitchen', address:'765 Ninth Ave', cuisine:'Colombian',
+          meals:'Lunch Dinner Late night', time:'9–11 PM', dish:'Shredded chicken empanadas with green sauce',
+          tip:'Handy after the Harbor Lights cruise if you skipped an early dinner.',
+          uber:'https://www.ubereats.com/store/empanada-mama-hells-kitchen/A7a3YvwBRUeoH4e7evQsag',
+          dash:'https://www.doordash.com/store/empanada-mama-221292/'
+        }
+      ],
+      'NYC classics': [
+        {
+          name:'Katz’s Delicatessen', area:'Lower East Side', address:'205 E Houston St', cuisine:'Jewish deli',
+          meals:'Lunch Dinner', time:'11 AM–noon', dish:'Hand-carved pastrami on rye with mustard', pick:true,
+          tip:'Choose the local pickup menu, not nationwide shipping. Keep your paper ticket if eating inside.',
+          direct:'https://katzsdelicatessen.com/index.php/order'
+        },
+        {
+          name:'Juliana’s Pizza', area:'Brooklyn · DUMBO', address:'19 Old Fulton St', cuisine:'Coal-fired pizza',
+          meals:'Lunch Dinner', time:'11:30 AM–noon', dish:'Margherita pie to share', pick:true,
+          tip:'No reservations. Closed Christmas Day. Lunch orders stop at 3:15 PM. If the line risks your skate session, switch to Shake Shack.',
+          site:'https://www.julianaspizza.com/plan-your-visit'
+        },
+        {
+          name:'Joe’s Pizza · Fulton', area:'Financial District', address:'124 Fulton St', cuisine:'NY slice',
+          meals:'Lunch Dinner Late night', time:'11:30 AM–noon', dish:'Thin-crust cheese slice',
+          tip:'Walk up for slices after the 9/11 Museum. App menu focuses on whole pies.',
+          dash:'https://www.doordash.com/store/joes-pizza-new-york-1558256/'
+        },
+        {
+          name:'Tavern on the Green', area:'Upper West Side', address:'Central Park West & W 67th St', cuisine:'American',
+          meals:'Lunch Dinner', time:'12:20 PM', dish:'A sit-down lunch overlooking Central Park',
+          tip:'Reserve for Jan 4 if skipping the helicopter. Otherwise grab lunch to go before the park walk.',
+          reserve:'https://www.tavernonthegreen.com/'
+        },
+        {
+          name:'Shake Shack · DUMBO', area:'Brooklyn · DUMBO', address:'1 Old Fulton St', cuisine:'Burgers',
+          meals:'Lunch Dinner', time:'1–2 PM', dish:'ShackBurger and crinkle-cut fries',
+          tip:'A backup before Roebling Rink. Confirm the pickup estimate before paying.',
+          dash:'https://www.doordash.com/store/shake-shack-brooklyn-9146'
+        },
+        {
+          name:'Prince Street Pizza', area:'Nolita', address:'27 Prince St', cuisine:'Square slice',
+          meals:'Lunch Snack Dinner', time:'2–4 PM', dish:'Spicy Spring pepperoni square',
+          tip:'One slice makes a good stop after Little Italy. Order at the counter.'
+        },
+        {
+          name:'P.J. Clarke’s', area:'Midtown East', address:'915 Third Ave', cuisine:'American tavern',
+          meals:'Lunch Dinner', time:'6 PM', dish:'Cadillac burger and fries',
+          tip:'Book the Third Avenue location for dinner after the Roosevelt Island Tram.',
+          reserve:'https://www.opentable.com/r/pj-clarkes-third-avenue-new-york'
+        },
+        {
+          name:'Lillie’s Victorian Establishment', area:'Midtown West', address:'249 W 49th St', cuisine:'Irish pub',
+          meals:'Dinner', time:'6–8 PM', dish:'Pub dinner under the holiday decorations',
+          tip:'Choose Times Square when booking. Call ahead for holiday menus.',
+          reserve:'https://www.lilliesnyc.com/reservations/'
+        },
+        {
+          name:'Joe’s Pizza · Times Square', area:'Midtown West', address:'1435 Broadway', cuisine:'NY slice',
+          meals:'Lunch Dinner Late night', time:'After 9 PM', dish:'A folded plain slice', pick:true,
+          tip:'For one slice, go straight to the counter. Use the app for a whole pie.',
+          uber:'https://www.ubereats.com/store/joes-pizza-times-square-1435-broadway/F9A-B2bKRg-ikAd0B8uzgg'
+        }
+      ],
+      'Must-try cuisines': [
+        {
+          name:'Thai Diner', area:'Nolita', address:'186 Mott St', cuisine:'Thai American',
+          meals:'Breakfast Brunch Lunch Dinner', time:'10–11 AM', dish:'Thai tea French toast or an egg sandwich in roti', pick:true,
+          tip:'Join the walk-in list early or try a reservation. The site has a takeout menu.',
+          walk:true, reserve:'https://www.thaidiner.com/', direct:'https://www.thaidiner.com/'
+        },
+        {
+          name:'Balthazar', area:'SoHo', address:'80 Spring St', cuisine:'French brasserie',
+          meals:'Breakfast Brunch Lunch Dinner', time:'10:30–11:45 AM', dish:'Pastry basket or steak frites',
+          tip:'Book ahead. Regular brunch is weekends; confirm the New Year’s Day menu for Friday.',
+          reserve:'https://balthazarny.com/make-booking/'
+        },
+        {
+          name:'Nom Wah Tea Parlor', area:'Chinatown', address:'13 Doyers St', cuisine:'Cantonese dim sum',
+          meals:'Brunch Lunch Dinner', time:'11 AM–noon', dish:'Shrimp dumplings and the original egg roll', pick:true,
+          tip:'Two people: walk-in only. Resy for 3–5 Monday–Thursday. On Jan 2, plan to queue.',
+          walk:true, reserve:'https://www.nomwah.com/chinatown/'
+        },
+        {
+          name:'Xi’an Famous Foods', area:'Chinatown', address:'45 Bayard St', cuisine:'Northwestern Chinese',
+          meals:'Lunch Dinner', time:'11:30 AM–noon', dish:'Spicy cumin lamb hand-ripped noodles',
+          tip:'Eat immediately for the best noodle texture. Check the takeout toggle for Bayard Street.',
+          dash:'https://www.doordash.com/store/xian-famous-foods-%E8%A5%BF%E5%AE%89%E5%90%8D%E5%90%83-new-york-48749/'
+        },
+        {
+          name:'Rubirosa', area:'Nolita', address:'235 Mulberry St', cuisine:'Italian American',
+          meals:'Lunch Dinner', time:'Noon or 5 PM', dish:'Tie-dye pizza with vodka sauce and pesto', pick:true,
+          tip:'Resy opens seven days ahead. Some tables are held for walk-ins each day.',
+          walk:true, reserve:'https://www.rubirosanyc.com/reservations/'
+        },
+        {
+          name:'Via Carota', area:'Greenwich Village', address:'51 Grove St', cuisine:'Italian',
+          meals:'Lunch Dinner', time:'4:30–5:30 PM', dish:'Insalata verde and cacio e pepe',
+          tip:'Try for a table early. Ask about special New Year’s Day service.',
+          walk:true, reserve:'https://www.viacarota.com/'
+        },
+        {
+          name:'Spicy Moon', area:'Greenwich Village', address:'68 W 3rd St', cuisine:'Vegan Sichuan',
+          meals:'Lunch Dinner', time:'5–6 PM', dish:'Dan dan noodles and dry pepper tofu',
+          tip:'A plant-based dinner near Washington Square. Check the app for takeout.',
+          reserve:'https://www.spicymoonnyc.com/west-village', dash:'https://www.doordash.com/store/882091/'
+        },
+        {
+          name:'ICHIRAN · Times Square', area:'Midtown West', address:'152 W 49th St', cuisine:'Japanese ramen',
+          meals:'Lunch Dinner', time:'5–6 PM', dish:'Classic tonkotsu ramen with firm noodles',
+          tip:'Queue for a solo booth or order ahead. The broth is pork-based.',
+          uber:'https://www.ubereats.com/store/ichiran-times-square/JL8epWp_RQ65jGveASFXAA'
+        },
+        {
+          name:'BCD Tofu House', area:'Koreatown', address:'5 W 32nd St', cuisine:'Korean',
+          meals:'Lunch Dinner Late night', time:'6 PM or after 9 PM', dish:'Kimchi soft tofu stew and bulgogi',
+          tip:'A warming dinner near the Empire State Building. Check the wait before joining the line.',
+          dash:'https://www.doordash.com/store/24139'
+        },
+        {
+          name:'Pasta Louise · Restaurant', area:'Brooklyn · Park Slope', address:'1114 Eighth Ave', cuisine:'Italian',
+          meals:'Dinner', time:'7:30 PM', dish:'Fresh pasta with spicy red pesto',
+          tip:'Reserve the restaurant for NYE. The pickup café is a different address; see below.',
+          reserve:'https://www.pastalouise.com/nye/'
+        },
+        {
+          name:'Pasta Louise · Café', area:'Brooklyn · Park Slope', address:'803 Eighth Ave', cuisine:'Italian',
+          meals:'Lunch Dinner', time:'7:30 PM', dish:'Short rib ragù with the pasta of the day',
+          tip:'Casual alternative to the restaurant. Check holiday pickup windows first.',
+          dash:'https://www.doordash.com/store/1187745/'
+        },
+        {
+          name:'Ayat', area:'Brooklyn · Bay Ridge', address:'8501 Third Ave', cuisine:'Palestinian',
+          meals:'Lunch Dinner', time:'8 PM', dish:'Fattat jaj and smoky baba ganoush',
+          tip:'Order as you leave the Dyker Heights lights. Collect near the 86 St R station.',
+          dash:'https://www.doordash.com/store/ayat-nyc-bay-ridge-1421221/'
+        }
+      ],
+      'Indian restaurants': [
+        {
+          name:'Saravanaa Bhavan', area:'Flatiron & NoMad', address:'81 Lexington Ave', cuisine:'South Indian vegetarian',
+          meals:'Breakfast Brunch Lunch Dinner', time:'9:30–11 AM', dish:'Masala dosa, idli and filter coffee',
+          tip:'Eat dosa at the restaurant while crisp. Idli travels better for pickup.',
+          dash:'https://www.doordash.com/store/24944583/'
+        },
+        {
+          name:'NY Dosas', area:'Greenwich Village', address:'50 Washington Square South', cuisine:'Vegan street cart',
+          meals:'Lunch', time:'Around noon', dish:'Pondicherry dosa with chutney',
+          tip:'Check the vendor’s social feed before heading out. Winter service varies.',
+          site:'https://nydosas.com/'
+        },
+        {
+          name:'The Kati Roll Company', area:'Midtown West', address:'49 W 39th St', cuisine:'Kolkata street food',
+          meals:'Lunch Snack Dinner', time:'Noon–1 PM', dish:'Achari paneer or chicken tikka roll', pick:true,
+          tip:'A portable lunch just below Bryant Park. Add an egg for an unda roll.',
+          dash:'https://www.doordash.com/store/kati-roll-company-new-york-22337/'
+        },
+        {
+          name:'Chote Miya', area:'Chelsea', address:'75 Ninth Ave, Chelsea Market', cuisine:'Indian street food',
+          meals:'Lunch Snack Dinner', time:'1–2 PM', dish:'Chaat and a kati roll',
+          tip:'Use the Chelsea Market listing when ordering before the High Line.',
+          uber:'https://www.ubereats.com/store/chote-miya/KVqiTfC2U2G7cjWcwhcNMA'
+        },
+        {
+          name:'Semma', area:'Greenwich Village', address:'60 Greenwich Ave', cuisine:'Southern Indian',
+          meals:'Dinner', time:'5–6 PM', dish:'Gunpowder dosa and Dindigul goat biryani', pick:true,
+          tip:'SevenRooms opens 15 days ahead at 9 AM ET. Closed Sunday. Look for cancellations for this trip.',
+          reserve:'https://www.semma.nyc/'
+        },
+        {
+          name:'Bungalow', area:'East Village', address:'24 First Ave', cuisine:'Regional Indian',
+          meals:'Dinner', time:'5–6 PM', dish:'Smoked sweet potato chaat and Ammi’s lamb chops', pick:true,
+          tip:'Resy releases tables 20 days ahead at 11 AM ET except Tuesdays. Closed Monday. Check cancellations and deposit terms.',
+          reserve:'https://www.bungalowny.com/reservations'
+        },
+        {
+          name:'Indian Accent', area:'Midtown West', address:'123 W 56th St', cuisine:'Modern Indian',
+          meals:'Lunch Dinner', time:'5:30 PM', dish:'Seasonal tasting menu and stuffed kulcha',
+          tip:'OpenTable for up to four; call for larger groups. Check the special Christmas menu.',
+          reserve:'https://www.indianaccent.com/newyork/ianyc-reservations'
+        },
+        {
+          name:'Spice Symphony', area:'Midtown East', address:'150 E 50th St', cuisine:'Indo-Chinese',
+          meals:'Lunch Dinner', time:'6 PM', dish:'Gobi Manchurian and chili chicken',
+          tip:'Choose Midtown East, not Times Square, after the Roosevelt Island Tram.',
+          reserve:'https://spicesymphony.com/page/reservation', uber:'https://www.ubereats.com/store/spice-symphony-midtown-east/DYCwCIELRZe5pXaaj1pDTQ'
+        },
+        {
+          name:'Junoon', area:'Flatiron & NoMad', address:'19 W 24th St', cuisine:'Indian fine dining',
+          meals:'Lunch Dinner', time:'6–7 PM', dish:'Three-course prix fixe or chef’s tasting',
+          tip:'Pair with Madison Square Park. Regular lunch is Friday–Sunday. Check special holiday pricing.',
+          reserve:'https://www.junoonnyc.com/'
+        },
+        {
+          name:'Dhamaka', area:'Lower East Side', address:'119 Delancey St, Essex Market', cuisine:'Regional Indian',
+          meals:'Dinner', time:'6–7 PM', dish:'Share a regional curry with breads',
+          tip:'Book through SevenRooms for up to six. Look for store 34 inside Essex Market.',
+          reserve:'https://www.dhamaka.nyc/'
+        }
+      ]
+    };
+
+    const nav = document.querySelector('#lists');
+    const results = document.querySelector('#results');
+    const area = document.querySelector('#area');
+    const cuisine = document.querySelector('#cuisine');
+    const meal = document.querySelector('#meal');
+    const service = document.querySelector('#service');
+    const query = document.querySelector('#query');
+    const channels = {reserve:'Book / details', direct:'Direct pickup', uber:'Uber Eats pickup', dash:'DoorDash pickup', seamless:'Seamless pickup', site:'Visit site'};
+    const places = Object.values(lists).flat();
+    for (const name of [...new Set(places.map(p => p.area))].sort()) area.add(new Option(name));
+    for (const name of [...new Set(places.map(p => p.cuisine))].sort()) cuisine.add(new Option(name));
+
+    const sections = {'All':'all', '★ Top picks':'top', 'Cafés & bakeries':'cafes', 'Street food & counters':'street', 'NYC classics':'classics', 'Must-try cuisines':'cuisines', 'Indian restaurants':'indian'};
+    const initial = new URLSearchParams(location.search).get('list');
+    let selected = Object.keys(sections).find(name => sections[name] === initial) || 'All';
+    for (const name of Object.keys(sections)) {
+      const button = document.createElement('button');
+      button.textContent = name;
+      button.onclick = () => { selected = name; render(); };
+      nav.append(button);
+    }
+
+    function matches(p) {
+      const term = query.value.trim().toLowerCase().replaceAll("'", '’');
+      if (term && ![p.name, p.address, p.area, p.cuisine, p.dish, p.tip].join(' ').toLowerCase().includes(term)) return false;
+      if (area.value && p.area !== area.value) return false;
+      if (cuisine.value && p.cuisine !== cuisine.value) return false;
+      if (meal.value && !p.meals.includes(meal.value)) return false;
+      if (selected === '★ Top picks' && !p.pick) return false;
+      switch (service.value) {
+        case 'walk': return !p.reserve || p.walk;
+        case 'pickup': return p.dash || p.uber || p.direct || p.seamless;
+        case '': return true;
+        default: return p[service.value];
+      }
+    }
+
+    function card(p) {
+      const city = p.area.startsWith('Brooklyn') ? 'Brooklyn, NY' : 'New York, NY';
+      const map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`${p.address}, ${city}`);
+      const seating = p.reserve ? (p.walk ? 'Walk-in or reserve' : 'Reserve ahead') : 'Walk-in';
+      const links = Object.entries(channels).filter(([key]) => p[key])
+        .map(([key, text]) => `<a href="${p[key]}" target="_blank" rel="noopener noreferrer">${text} ↗</a>`).join('');
+      return `<article>
+        <div class="row tag"><span>${p.time}</span>${p.pick ? '<span class="pick">★ Top pick</span>' : ''}</div>
+        <h3>${p.name}</h3>
+        <a class="address" href="${map}" target="_blank" rel="noopener noreferrer">${p.area} · ${p.address} ↗</a>
+        <p><strong>${p.cuisine}</strong> · ${p.dish}</p>
+        <p class="detail"><strong>${seating}.</strong> ${p.tip}</p>
+        ${links ? `<div class="links">${links}</div>` : ''}
+      </article>`;
+    }
+
+    function render() {
+      for (const button of nav.children) button.setAttribute('aria-pressed', button.textContent === selected);
+      let total = 0;
+      const groups = [];
+      for (const [name, entries] of Object.entries(lists)) {
+        if (selected in lists && name !== selected) continue;
+        const visible = entries.filter(matches);
+        if (!visible.length) continue;
+        total += visible.length;
+        groups.push(`<section><h2>${name}</h2><div class="grid">${visible.map(card).join('')}</div></section>`);
+      }
+      document.querySelector('#count').textContent = `${total} of ${places.length} spots · By type & time`;
+      results.innerHTML = groups.join('') || '<h2>No matches</h2><p>Clear filters or try a nearby neighborhood.</p>';
+    }
+    document.querySelector('.filters').addEventListener('input', render);
+    document.querySelector('#reset').onclick = () => {
+      selected = 'All';
+      area.value = meal.value = cuisine.value = service.value = query.value = '';
+      render();
+    };
+    render();
+  </script>
+</body>
+</html>
